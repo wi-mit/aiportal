@@ -2,7 +2,7 @@ import FaqPage from "@/components/main/support/faq";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "FAQ | Tech National Hypercloud",
+  title: "FAQ | AiPortal",
   description:
     "Answers for GPU instances, notebooks, Intra ID, billing, and storage on GITEX.",
 };

@@ -186,7 +186,7 @@ export function HarnessDeploymentsProvider({ children }: { children: ReactNode }
   const createDeployment = useCallback(
     (input: CreateHarnessDeploymentInput) => {
       const id = `har-dep-${Date.now().toString(36)}`;
-      const host = input.fqdn?.trim() || `${input.name}.nhai.local`;
+      const host = input.fqdn?.trim() || `${input.name}.aiportal.local`;
       const path =
         input.harnessId === "voice-internet"
           ? "/v1/voice"

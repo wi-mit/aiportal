@@ -129,7 +129,7 @@ export const defaultNotebookFormValues: NotebookFormValues = {
   storageMode: "platform-default",
   workspaceStorageGb: 50,
   termsAccepted: false,
-  regionId: "du-dso-dubai",
+  regionId: "aiportal-dso-dubai",
   displayName: "",
   computeType: "gpu",
   autoStopEnabled: false,

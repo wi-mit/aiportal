@@ -7,7 +7,7 @@ import {
   type HarnessId,
   type HarnessSlaOption,
 } from "@/components/main/paas-journeys/mock/harness-catalog";
-import { NHAI_DEMO_MODELS } from "@/components/main/paas-journeys/mock/nhai-models";
+import { AIPORTAL_DEMO_MODELS } from "@/components/main/paas-journeys/mock/aiportal-models";
 
 export type CodingRole = "efficient" | "capable";
 
@@ -51,8 +51,8 @@ export const ASR_MODEL_ID = "cohere-transcribe-arabic";
 export const TTS_MODEL_ID = "habibi-tts";
 
 /** Chat models a harness row can pick (ASR / TTS are fixed rows on the voice harness). */
-export const HARNESS_CHAT_MODELS = NHAI_DEMO_MODELS.filter(
-  (model) => model.capabilities.includes("chat") && model.nhaiHarnessEligible,
+export const HARNESS_CHAT_MODELS = AIPORTAL_DEMO_MODELS.filter(
+  (model) => model.capabilities.includes("chat") && model.aiportalHarnessEligible,
 );
 
 const SLA_MULTIPLIER: Record<HarnessSlaOption, number> = {
@@ -95,7 +95,7 @@ export function harnessMonthlyChargeAed(harnessId: HarnessId, chatModelCount: nu
 /** Single output AED / 1M tokens rate for a model + SLA on a harness. */
 export function outputRateFor(modelId: string, harnessId: HarnessId, sla: HarnessSlaOption): number {
   if (isHarnessBundledVoiceModel(modelId) || HARNESS_DEMO_ZERO_PRICING) return 0;
-  const model = NHAI_DEMO_MODELS.find((m) => m.id === modelId);
+  const model = AIPORTAL_DEMO_MODELS.find((m) => m.id === modelId);
   const base = model?.pricing?.outputPerMillionTokens ?? 1;
   const rate = base * SLA_MULTIPLIER[sla] * HARNESS_MULTIPLIER[harnessId];
   return Math.round(rate * 100) / 100;

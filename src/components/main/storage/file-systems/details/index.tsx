@@ -118,7 +118,7 @@ export default function FileSystemDetails({ fileSystemId }: { fileSystemId: stri
         <PendingApprovalBanner action={record.pendingApproval.action} className="mb-4" />
       ) : null}
 
-      {canStop || record.sourceProvider !== "nhai" ? (
+      {canStop || record.sourceProvider !== "aiportal" ? (
         <div className="mb-4 flex flex-wrap gap-2">
           {canStop ? (
             <button
@@ -129,7 +129,7 @@ export default function FileSystemDetails({ fileSystemId }: { fileSystemId: stri
               {tList("actionStop")}
             </button>
           ) : null}
-          {record.sourceProvider !== "nhai" ? (
+          {record.sourceProvider !== "aiportal" ? (
             <span className={appBrandOutlineButtonClass}>{tList("actionExternal")}</span>
           ) : null}
         </div>

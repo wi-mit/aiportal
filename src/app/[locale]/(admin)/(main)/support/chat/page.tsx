@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Support Chat | Tech National Hypercloud",
+  title: "Support Chat | AiPortal",
   description:
     "Message GITEX Support and teammates. Raise a ticket from chat when you need help.",
 };

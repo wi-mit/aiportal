@@ -1,6 +1,6 @@
 # AI Models — Pages & User Flow
 
-Documentation for the **AI Models** area in Tech National Hypercloud (TailAdmin Pro app). App Router files live under `src/app/[locale]/(admin)/(main)/ai-models`. **Public URLs** use a locale prefix: `/en/...` or `/ar/...` (`localePrefix: "always"` in `src/i18n/routing.ts`). Paths below are **suffix only**—prepend `/{locale}` (e.g. `/en/ai-models/deployments`).
+Documentation for the **AI Models** area in AiPortal (TailAdmin Pro app). App Router files live under `src/app/[locale]/(admin)/(main)/ai-models`. **Public URLs** use a locale prefix: `/en/...` or `/ar/...` (`localePrefix: "always"` in `src/i18n/routing.ts`). Paths below are **suffix only**—prepend `/{locale}` (e.g. `/en/ai-models/deployments`).
 
 ---
 

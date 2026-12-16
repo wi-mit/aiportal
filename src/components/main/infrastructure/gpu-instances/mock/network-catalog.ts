@@ -18,7 +18,7 @@ export const MOCK_RESERVED_PUBLIC_IPS: ReservedPublicIpMock[] = [
   {
     id: "pip-prod-1",
     organizationId: MOCK_ORGANIZATION.id,
-    regionId: "du-dso-dubai",
+    regionId: "aiportal-dso-dubai",
     label: "edge-inference-01",
     address: "203.0.113.14",
     status: "AVAILABLE",
@@ -26,7 +26,7 @@ export const MOCK_RESERVED_PUBLIC_IPS: ReservedPublicIpMock[] = [
   {
     id: "pip-prod-2",
     organizationId: MOCK_ORGANIZATION.id,
-    regionId: "du-dso-dubai",
+    regionId: "aiportal-dso-dubai",
     label: "training-public",
     address: "203.0.113.28",
     status: "AVAILABLE",

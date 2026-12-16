@@ -12,18 +12,18 @@ In the app:
 
 - `--brand-mark-height` (38px / 2.375rem at 1×)
 - `--brand-lockup-clear-space` = `calc(var(--brand-mark-height) / 2)` (19px at 1×)
-- Utilities: `brand-du-logo`, `brand-lockup-exclusion`, `brand-lockup-cluster`
+- Utilities: `brand-aiportal-logo`, `brand-lockup-exclusion`, `brand-lockup-cluster`
 
 Constants: [`src/constants/brand.ts`](../src/constants/brand.ts).
 
 ## Header usage
 
-- **du Tech** on navy: `du-tech-horizontal-white.source.png` at **X = 38px** via `DuTechHorizontalLockup` (`tone="onBrand"`) and `brand-du-logo`.
+- **du Tech** on navy: `du-tech-horizontal-white.source.png` at **X = 38px** via `AiportalHorizontalLockup` (`tone="onBrand"`) and `brand-aiportal-logo`.
 - Wrapped in `brand-lockup-exclusion` (**½×X** `margin-block` + **½×X** `margin-inline-end` on the lockup — not doubled with an extra gap before the platform name).
 - Primary header row: `min-h-[calc(var(--brand-mark-height)*2)]` (~76px at 1×) = X + ½×X top + ½×X bottom inside the bar.
 - **½×X** between sidebar toggle / services launcher and the lockup (`brand-lockup-cluster` on the header row).
-- Platform name (rule + National HyperAI) sits outside the exclusion zone, after the lockup’s inline-end clear space; **½×X** between rule and wordmark inside that block.
-- Light surfaces: same asset via `DuTechHorizontalLockup` `tone="onLight"` (inverted where needed).
+- Platform name (rule + AiPortal) sits outside the exclusion zone, after the lockup’s inline-end clear space; **½×X** between rule and wordmark inside that block.
+- Light surfaces: same asset via `AiportalHorizontalLockup` `tone="onLight"` (inverted where needed).
 
 ## Assets
 
@@ -35,7 +35,7 @@ Constants: [`src/constants/brand.ts`](../src/constants/brand.ts).
 | Rule | Value |
 |------|--------|
 | **X** = square mark height | **38px** (`2.375rem` at 16px root) |
-| Do not scale below | **38px** width/height of mark (`min-height` on `brand-du-logo`) |
+| Do not scale below | **38px** width/height of mark (`min-height` on `brand-aiportal-logo`) |
 
 ## Clear space (brand PDF)
 

@@ -2,7 +2,7 @@ import VcnDetailsPage from "@/components/main/infrastructure/network/details";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Virtual Cloud Network | Tech National Hypercloud",
+  title: "Virtual Cloud Network | AiPortal",
 };
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {

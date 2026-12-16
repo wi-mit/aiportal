@@ -6,15 +6,17 @@ const DEPLOYMENT_ID_REWRITES: Record<string, string> = {
 
 function rewriteUrl(url: string): string {
   return url
-    .replace(/chat\.demo\.nhai\.local/gi, "chat-assist-prod.nhai.local")
-    .replace(/\.demo\.nhai\.local/gi, ".nhai.local");
+    .replace(/chat\.demo\.nhai\.local/gi, "chat-assist-prod.aiportal.local")
+    .replace(/\.demo\.nhai\.local/gi, ".aiportal.local")
+    .replace(/\.nhai\.local/gi, ".aiportal.local");
 }
 
 function rewriteFqdn(fqdn: string): string {
   return fqdn
-    .replace(/^chat\.demo\.nhai\.local$/i, "chat-assist-prod.nhai.local")
+    .replace(/^chat\.demo\.nhai\.local$/i, "chat-assist-prod.aiportal.local")
     .replace(/-harness-demo\./gi, "-harness-prod.")
-    .replace(/\.demo\.nhai\.local/gi, ".nhai.local");
+    .replace(/\.demo\.nhai\.local/gi, ".aiportal.local")
+    .replace(/\.nhai\.local/gi, ".aiportal.local");
 }
 
 function rewriteTags(tags: string[] | undefined): string[] | undefined {

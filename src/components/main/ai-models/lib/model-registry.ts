@@ -1,6 +1,6 @@
 import {
   AI_MODEL_CATALOG,
-  NHAI_MAAS_DEPLOY_MODELS,
+  AIPORTAL_MAAS_DEPLOY_MODELS,
   getModelById as getPlatformModelById,
 } from "../mock/catalog";
 import type { AiModel } from "../mock/types";
@@ -38,7 +38,7 @@ export function getModelById(id: string): AiModel | undefined {
 }
 
 export function listDeployableModels(): AiModel[] {
-  const platform = NHAI_MAAS_DEPLOY_MODELS.filter(
+  const platform = AIPORTAL_MAAS_DEPLOY_MODELS.filter(
     (m) => m.dedicatedDeploymentSupported && m.availabilityStatus !== "temporarily-unavailable",
   );
   const customer = customerModelsGetter()

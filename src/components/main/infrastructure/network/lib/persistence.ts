@@ -1,3 +1,5 @@
+import { ensurePortalDemoStorageVersion } from "@/lib/portal-demo-storage-reset";
+
 export const NETWORK_STORAGE_KEYS = {
   vcns: "network:vcns",
   subnets: "network:subnets",
@@ -14,6 +16,7 @@ export function readJsonStorage<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") {
     return fallback;
   }
+  ensurePortalDemoStorageVersion();
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) {

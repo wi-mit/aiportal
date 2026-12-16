@@ -2,7 +2,7 @@ import ComputeMaintenanceListing from "@/components/main/compute/maintenance/lis
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Instance Maintenance | Tech National Hypercloud",
+  title: "Instance Maintenance | AiPortal",
 };
 
 export default function Page() {

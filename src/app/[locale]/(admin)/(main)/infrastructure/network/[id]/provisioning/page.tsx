@@ -2,7 +2,7 @@ import VcnProvisioning from "@/components/main/infrastructure/network/provisioni
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "VCN Provisioning | Tech National Hypercloud",
+  title: "VCN Provisioning | AiPortal",
 };
 
 export default async function Page({

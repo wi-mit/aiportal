@@ -1,6 +1,7 @@
 /** Session-only cache so API Access can reveal/copy keys generated in this browser session. */
 
-const SESSION_PREFIX = "nhai:deployment-api-key:";
+const SESSION_PREFIX = "aiportal:deployment-api-key:";
+const LEGACY_SESSION_PREFIX = "nhai:deployment-api-key:";
 
 export const DEMO_SEED_PLATFORM_API_KEY =
   "GITEX_sk_demo_user1_playground_abcd";
@@ -21,7 +22,11 @@ export function getCachedDeploymentApiKeySecret(deploymentId: string): string | 
     return undefined;
   }
   try {
-    return window.sessionStorage.getItem(`${SESSION_PREFIX}${deploymentId}`) ?? undefined;
+    return (
+      window.sessionStorage.getItem(`${SESSION_PREFIX}${deploymentId}`) ??
+      window.sessionStorage.getItem(`${LEGACY_SESSION_PREFIX}${deploymentId}`) ??
+      undefined
+    );
   } catch {
     return undefined;
   }

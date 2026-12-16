@@ -2,7 +2,7 @@ import ManageElasticInstances from "@/components/main/elastic-compute/manage-ins
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Manage Compute Instance | Tech National Hypercloud",
+  title: "Manage Compute Instance | AiPortal",
   description: "Search, filter, and operate elastic GPU and CPU instances.",
 };
 

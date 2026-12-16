@@ -1,6 +1,6 @@
 import type { ResourcePendingApproval } from "@/lib/approval-requests/types";
 
-export type StorageSourceProvider = "nhai" | "national_hypercloud";
+export type StorageSourceProvider = "aiportal" | "national_hypercloud";
 
 export type FileSystemLifecycleStatus =
   | "PROVISIONING"

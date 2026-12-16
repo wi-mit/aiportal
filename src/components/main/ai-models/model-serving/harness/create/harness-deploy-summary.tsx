@@ -14,7 +14,7 @@ import {
   type CodingStrategy,
   type HarnessId,
 } from "@/components/main/paas-journeys/mock/harness-catalog";
-import { NHAI_DEMO_MODELS } from "@/components/main/paas-journeys/mock/nhai-models";
+import { AIPORTAL_DEMO_MODELS } from "@/components/main/paas-journeys/mock/aiportal-models";
 import {
   harnessMonthlyChargeAed,
   isHarnessBundledVoiceModel,
@@ -116,7 +116,7 @@ export default function HarnessDeploySummary({
                 className="flex items-center justify-between gap-2 text-xs text-gray-600 dark:text-gray-300"
               >
                 <span className="min-w-0 truncate">
-                  {NHAI_DEMO_MODELS.find((m) => m.id === model.modelId)?.name ?? model.modelId}
+                  {AIPORTAL_DEMO_MODELS.find((m) => m.id === model.modelId)?.name ?? model.modelId}
                   {model.judge ? ` · ${t("models.judge")}` : ""}
                 </span>
                 <span className="shrink-0 font-medium">

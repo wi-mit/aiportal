@@ -55,7 +55,7 @@ export function normalizeNotebookProject(raw: unknown): NotebookProject | null {
         : typeof r.rafayWorkspaceRef === "string"
           ? r.rafayWorkspaceRef
           : undefined,
-    regionId: typeof r.regionId === "string" ? r.regionId : "du-dso-dubai",
+    regionId: typeof r.regionId === "string" ? r.regionId : "aiportal-dso-dubai",
     status: r.status === "archived" ? "archived" : "active",
     labels: emptyRecord(r.labels),
     annotations: emptyRecord(r.annotations),

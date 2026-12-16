@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "GPU Instance Details | Tech National Hypercloud",
+  title: "GPU Instance Details | AiPortal",
 };
 
 export default async function GpuInstanceDetailsPage({

@@ -59,9 +59,36 @@ export function suggestDnsLabelFromName(name: string): string {
   return slug || "vcn";
 }
 
+const REGION_DNS_SLUG: Record<string, string> = {
+  "aiportal-dso-dubai": "aiportaldso",
+  "du-dso-dubai": "aiportaldso",
+  "uae-north-1": "aiportaldso",
+  "uae-central-1": "aiportaldso",
+  "uae-south-1": "aiportaldso",
+};
+
+export function regionIdToDnsSlug(regionId: string): string {
+  const normalized =
+    regionId === "du-dso-dubai" ? "aiportal-dso-dubai" : regionId.trim();
+  if (REGION_DNS_SLUG[normalized]) {
+    return REGION_DNS_SLUG[normalized];
+  }
+  return normalized.replace(/[^a-z0-9]/gi, "").slice(0, 12) || "region";
+}
+
 export function buildDemoDnsDomain(dnsLabel: string, regionId: string): string {
-  const regionSlug = regionId.replace(/[^a-z0-9]/gi, "").slice(0, 12) || "region";
+  const regionSlug = regionIdToDnsSlug(regionId);
   return `${dnsLabel}.${regionSlug}.oraclevcn.com`;
+}
+
+/** Rewrite legacy du-era DNS domains in persisted VCN rows. */
+export function migrateLegacyDnsDomain(domain: string | undefined): string | undefined {
+  if (!domain) {
+    return domain;
+  }
+  return domain
+    .replace(/\.dudsodubai\./gi, ".aiportaldso.")
+    .replace(/\.dudso\./gi, ".aiportaldso.");
 }
 
 /** True when `child` is the same as or a subset of `parent` VCN CIDR (§4.4.1 / §4.4.3). */

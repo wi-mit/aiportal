@@ -357,7 +357,7 @@ export function ManagedAiProvider({ children }: { children: ReactNode }) {
     }
     const runId = `run-${randomHex(12)}`;
     const endpointName = slugify(`${workload.name}-${scenario.name}`);
-    const url = `https://${slugify(workload.name)}-service.managed.gitex.nhai.local/v1/interact`;
+    const url = `https://${slugify(workload.name)}-service.managed.gitex.aiportal.local/v1/interact`;
 
     setState((prev) =>
       patchScenario(prev, workloadId, scenarioId, (s) => ({

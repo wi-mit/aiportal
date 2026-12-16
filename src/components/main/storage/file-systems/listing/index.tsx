@@ -93,8 +93,8 @@ export default function FileSystemsListing() {
     if (compartmentId !== "all") {
       rows = rows.filter((r) => r.compartmentId === compartmentId);
     }
-    if (source === "nhai") {
-      rows = rows.filter((r) => r.sourceProvider === "nhai");
+    if (source === "aiportal") {
+      rows = rows.filter((r) => r.sourceProvider === "aiportal");
     }
     if (source === "national_hypercloud") {
       rows = rows.filter((r) => r.sourceProvider === "national_hypercloud");

@@ -1,5 +1,5 @@
 # JupyterLab demo on k8s-dev (namespace `ap`).
-# Public: https://jupyter-nhai.defitech.net/lab
+# Public: https://jupyter-ap.defitech.net/lab
 # Also: https://jupyter-dev.workinfinity.com/lab
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -131,7 +131,7 @@ spec:
                 name: jupyter
                 port:
                   number: 8888
-    - host: jupyter-nhai.defitech.net
+    - host: jupyter-ap.defitech.net
       http:
         paths:
           - path: /

@@ -8,7 +8,7 @@ import {
   type CodingStrategy,
   type HarnessId,
 } from "@/components/main/paas-journeys/mock/harness-catalog";
-import { NHAI_DEMO_MODELS } from "@/components/main/paas-journeys/mock/nhai-models";
+import { AIPORTAL_DEMO_MODELS } from "@/components/main/paas-journeys/mock/aiportal-models";
 import { PencilIcon } from "@/icons";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -69,7 +69,7 @@ export default function HarnessDeployReviewStep({
   const t = useTranslations("aiModels.modelServing.harness.wizard");
   const tReview = useTranslations("aiModels.modelServing.harness.wizard.review");
   const harness = HARNESS_CATALOG.find((item) => item.id === harnessId);
-  const host = fqdn.trim() || `${endpointName.trim()}.nhai.local`;
+  const host = fqdn.trim() || `${endpointName.trim()}.aiportal.local`;
 
   return (
     <div className="flex max-w-3xl flex-col gap-5">
@@ -97,7 +97,7 @@ export default function HarnessDeployReviewStep({
             key={`${model.modelId}-${index}`}
             label={t("models.rowTitle", { n: index + 1 })}
             value={`${
-              NHAI_DEMO_MODELS.find((m) => m.id === model.modelId)?.name ?? model.modelId
+              AIPORTAL_DEMO_MODELS.find((m) => m.id === model.modelId)?.name ?? model.modelId
             } · ${t(`sla.${model.sla}`)}${
               model.judge ? ` · ${t("models.judge")}` : ""
             }${

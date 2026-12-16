@@ -1,4 +1,4 @@
-import { isNhaiModelId } from "@/components/main/paas-journeys/mock/nhai-models";
+import { isAiportalModelId } from "@/components/main/paas-journeys/mock/aiportal-models";
 import { getModelById, listDeployableModels } from "../../lib/model-registry";
 import { isCustomerOwnedModelId } from "../../lib/model-registry";
 import { MODEL_COMPUTE_PLANS, MODEL_REGIONS } from "../mock/compute-plans";

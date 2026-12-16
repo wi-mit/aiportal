@@ -30,6 +30,7 @@ import {
   estimateGpuVramTotalGb,
   refreshTelemetrySnapshot,
 } from "../lib/instance-telemetry";
+import { normalizeRafayInstanceDisplayName } from "@/lib/rafay/mappers/compute-instance";
 import { migrateComputeInstancesList } from "../lib/migrate-compute-persistence";
 import { resolveComputeProvisioningStageMs } from "../lib/provisioning-demo-timing";
 import type { ComputeLifecycleStatus, ComputeProvisioningState } from "../mock/types";
@@ -67,12 +68,23 @@ function migrateProvisioning(
   return undefined;
 }
 
-function migrateInstance(row: ComputeInstanceRecord): ComputeInstanceRecord {
-  const provisioning = migrateProvisioning(row.provisioning);
-  if (provisioning === row.provisioning) {
-    return row;
+function migrateInstance(row: ComputeInstanceRecord): {
+  row: ComputeInstanceRecord;
+  changed: boolean;
+} {
+  let next = row;
+  let changed = false;
+  const instanceName = normalizeRafayInstanceDisplayName(row.form.instanceName);
+  if (instanceName !== row.form.instanceName) {
+    next = { ...next, form: { ...next.form, instanceName } };
+    changed = true;
   }
-  return { ...row, provisioning };
+  const provisioning = migrateProvisioning(next.provisioning);
+  if (provisioning !== next.provisioning) {
+    next = { ...next, provisioning };
+    changed = true;
+  }
+  return { row: next, changed };
 }
 
 function rekeyComputeProvisioningStorage(idMap: Map<string, string>) {
@@ -95,10 +107,19 @@ function loadInstances(): ComputeInstanceRecord[] {
     COMPUTE_STORAGE_KEYS.instances,
     null,
   );
-  const base = stored?.length ? stored.map(migrateInstance) : SEED_COMPUTE_INSTANCES;
-  const { records, changed, idMap } = migrateComputeInstancesList(base);
-  const rows = records.map(migrateInstance);
-  if (changed && stored?.length) {
+  const base = stored?.length
+    ? stored.map((row) => migrateInstance(row).row)
+    : SEED_COMPUTE_INSTANCES;
+  const { records, changed: catalogChanged, idMap } = migrateComputeInstancesList(base);
+  let instanceMigration = false;
+  const rows = records.map((record) => {
+    const { row, changed } = migrateInstance(record);
+    if (changed) {
+      instanceMigration = true;
+    }
+    return row;
+  });
+  if ((catalogChanged || instanceMigration) && stored?.length) {
     rekeyComputeProvisioningStorage(idMap);
     persistInstances(rows);
   }
@@ -218,6 +239,12 @@ export function ComputeInstancesProvider({ children }: { children: ReactNode }) 
     setConfigurations(loadConfigurations());
     setHydrated(true);
     void syncFromRafay();
+    const onDemoReset = () => {
+      setInstances(loadInstances());
+      setConfigurations(loadConfigurations());
+      void syncFromRafay();
+    };
+    window.addEventListener("portal-demo-storage-reset", onDemoReset);
     const onStorage = (event: StorageEvent) => {
       if (event.key === COMPUTE_STORAGE_KEYS.instances) {
         setInstances(loadInstances());
@@ -232,6 +259,7 @@ export function ComputeInstancesProvider({ children }: { children: ReactNode }) 
     window.addEventListener("storage", onStorage);
     window.addEventListener("compute-instances-storage", onCustom);
     return () => {
+      window.removeEventListener("portal-demo-storage-reset", onDemoReset);
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("compute-instances-storage", onCustom);
     };

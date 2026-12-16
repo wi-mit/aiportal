@@ -1,7 +1,7 @@
 import type { SubnetRecord } from "@/components/main/infrastructure/network/mock/types";
 import type { ComputeShape } from "../catalog/compute-shapes";
 
-export const COMPUTE_NETWORK_REGION_ID = "du-dso-dubai";
+export const COMPUTE_NETWORK_REGION_ID = "aiportal-dso-dubai";
 
 /** Sample subnet OCID for the portal demo when "Specify OCID" is selected. */
 export const DEMO_COMPUTE_SUBNET_OCID =

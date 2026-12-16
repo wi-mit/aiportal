@@ -16,7 +16,7 @@ export function buildExampleDeploymentWizardValues(
 ): DeploymentWizardSchema {
   const displayName = "deepseek-flash-endpoint";
   const slug = slugFromDisplayName(displayName);
-  const regionId = "du-dso-dubai";
+  const regionId = "aiportal-dso-dubai";
   const versions = getModelVersions(modelId);
   const modelVersion = versions[0] ?? "latest";
   const plans = getCompatiblePlans(modelId, regionId);
@@ -63,7 +63,7 @@ export function buildExampleDeploymentWizardValues(
     inferenceMode: "streaming",
     temperature: 0.7,
     deploymentScaleIndex: 2,
-    fqdn: `${slug}.nhai.local`,
+    fqdn: `${slug}.aiportal.local`,
     servicePort: 443,
     vcnId: DEMO_VCN_ID,
     subnetId: DEMO_SUBNET_ID,

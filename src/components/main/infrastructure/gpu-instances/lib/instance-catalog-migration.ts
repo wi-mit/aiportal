@@ -19,9 +19,10 @@ const LEGACY_COMPUTE_PROFILE_IDS: Record<string, string> = {
 };
 
 const LEGACY_REGION_IDS: Record<string, string> = {
-  "uae-north-1": "du-dso-dubai",
-  "uae-central-1": "du-dso-dubai",
-  "uae-south-1": "du-dso-dubai",
+  "uae-north-1": "aiportal-dso-dubai",
+  "uae-central-1": "aiportal-dso-dubai",
+  "uae-south-1": "aiportal-dso-dubai",
+  "du-dso-dubai": "aiportal-dso-dubai",
 };
 
 function resolveComputeProfileId(offeringId: string, profileId: string): string {

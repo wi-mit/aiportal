@@ -1,4 +1,4 @@
-import DuTechHorizontalLockup from "@/components/common/du-tech-horizontal-lockup";
+import AiportalHorizontalLockup from "@/components/common/aiportal-horizontal-lockup";
 import GridShape from "@/components/common/grid-shape";
 import { Link } from "@/i18n/navigation";
 
@@ -10,7 +10,7 @@ export default function AuthMarketingPanel() {
 
         <div className="flex max-w-xs flex-col items-center">
           <Link href="/" className="mb-4 inline-flex">
-            <DuTechHorizontalLockup priority tone="onBrand" />
+            <AiportalHorizontalLockup priority tone="onBrand" />
           </Link>
           <p className="text-center text-gray-400 dark:text-white/60">
             Free and Open-Source Tailwind CSS Admin Dashboard Template

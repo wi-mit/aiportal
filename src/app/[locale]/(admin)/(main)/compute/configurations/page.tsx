@@ -2,7 +2,7 @@ import ComputeConfigurationsListing from "@/components/main/compute/configuratio
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Instance Configurations | Tech National Hypercloud",
+  title: "Instance Configurations | AiPortal",
 };
 
 export default function Page() {

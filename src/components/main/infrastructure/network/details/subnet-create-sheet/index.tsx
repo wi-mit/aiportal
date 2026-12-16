@@ -28,7 +28,7 @@ import { useNetworkStore } from "../../hooks/use-network-store";
 import {
   canEditSubnets,
   isPublicSubnetOptionEnabled,
-} from "../../lib/nhai-network-policy";
+} from "../../lib/aiportal-network-policy";
 import type {
   RouteTableRecord,
   SecurityListRecord,

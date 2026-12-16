@@ -23,7 +23,7 @@ export interface DeploymentConfigInput {
 export function buildDeploymentConfigJson(input: DeploymentConfigInput): string {
   const scale = getDeploymentScalePreset(input.deploymentScaleIndex);
   const payload = {
-    apiVersion: "nhai/v1",
+    apiVersion: "aiportal/v1",
     kind: "ModelDeployment",
     metadata: {
       name: input.endpointName,

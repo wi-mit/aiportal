@@ -2,7 +2,7 @@ import VolumesListingPage from "@/components/main/infrastructure/storage/volumes
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Volumes | Storage | Tech National Hypercloud",
+  title: "Volumes | Storage | AiPortal",
   description: "Create and manage persistent block storage volumes.",
 };
 

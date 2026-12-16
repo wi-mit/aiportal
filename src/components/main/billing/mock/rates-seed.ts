@@ -2,7 +2,7 @@ import { usdToMinor } from "../lib/money";
 import type { BillingRate } from "./types";
 
 const EFFECTIVE_FROM = "2026-01-01T00:00:00.000Z";
-const REGION = "du-dso-dubai";
+const REGION = "aiportal-dso-dubai";
 
 function rate(
   partial: Omit<BillingRate, "currency" | "regionId" | "effectiveFrom" | "updatedAt">,

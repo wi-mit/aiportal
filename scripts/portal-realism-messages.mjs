@@ -30,7 +30,7 @@ const VALUE_REPLACERS = [
   [/GETEX Demo/g, "GETEX"],
   [/GITEX Demo/g, "GETEX"],
   [/GITEX demo/gi, "GETEX"],
-  [/demo_nhai_/g, "getex_nhai_"],
+  [/demo_nhai_/g, "gitex_aiportal_"],
   [/docker\/jupyter-demo/g, "your JupyterLab environment"],
   [/\.env\.local\.example/g, "environment configuration"],
   [/Demo Simulation/g, "Inference preview"],
@@ -81,7 +81,7 @@ const VALUE_REPLACERS = [
   [/Endpoint connectivity: Not verified in demo/gi, "Endpoint connectivity: Pending health check"],
   [/customer portal mockup/gi, "customer portal"],
   [/All playground output is simulated[^.]*/gi, "Responses reflect your configured model settings."],
-  [/Paste demo_nhai/g, "Paste getex_nhai"],
+  [/Paste demo_nhai/g, "Paste gitex_aiportal"],
 ];
 
 function transformStrings(obj) {

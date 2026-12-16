@@ -8,7 +8,7 @@ import {
 import ListingTableHeaderRow from "@/components/common/listing/listing-table-header-row";
 import ListingTableShell from "@/components/common/listing/listing-table-shell";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
-import { NHAI_DEMO_MODELS } from "@/components/main/paas-journeys/mock/nhai-models";
+import { AIPORTAL_DEMO_MODELS } from "@/components/main/paas-journeys/mock/aiportal-models";
 import { useTranslations } from "next-intl";
 import { isHarnessBundledVoiceModel } from "../lib/harness-models";
 import type { HarnessDeploymentRecord } from "../mock/types";
@@ -40,7 +40,7 @@ export default function HarnessModelsTab({ record }: { record: HarnessDeployment
             {models.map((model) => (
               <TableRow key={model.modelId}>
                 <TableCell className={listingTableBodyCellClass}>
-                  {NHAI_DEMO_MODELS.find((m) => m.id === model.modelId)?.name ?? model.modelId}
+                  {AIPORTAL_DEMO_MODELS.find((m) => m.id === model.modelId)?.name ?? model.modelId}
                   {model.judge ? ` · ${tWizard("models.judge")}` : ""}
                 </TableCell>
                 <TableCell className={listingTableBodyCellClass}>

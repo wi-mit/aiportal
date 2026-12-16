@@ -27,7 +27,7 @@ import {
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { DropdownMenuItem } from "@/components/ui/dropdown";
 import { HARNESS_CATALOG } from "@/components/main/paas-journeys/mock/harness-catalog";
-import { NHAI_DEMO_MODELS } from "@/components/main/paas-journeys/mock/nhai-models";
+import { AIPORTAL_DEMO_MODELS } from "@/components/main/paas-journeys/mock/aiportal-models";
 import { Link } from "@/i18n/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -125,7 +125,7 @@ export default function HarnessTable({
                 const harness = HARNESS_CATALOG.find((h) => h.id === row.harnessId);
                 const harnessLabel = harness ? tHarness(harness.nameKey) : row.harnessId;
                 const modelNames = row.modelIds
-                  .map((id) => NHAI_DEMO_MODELS.find((m) => m.id === id)?.name ?? id)
+                  .map((id) => AIPORTAL_DEMO_MODELS.find((m) => m.id === id)?.name ?? id)
                   .join(", ");
                 return (
                   <TableRow key={row.id}>

@@ -6,7 +6,7 @@ import { Suspense } from "react";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("aiModels.managedAi.scan.provisioning");
   return {
-    title: `${t("metaTitle")} | Tech National Hypercloud`,
+    title: `${t("metaTitle")} | AiPortal`,
     description: t("settingUpDescription"),
   };
 }

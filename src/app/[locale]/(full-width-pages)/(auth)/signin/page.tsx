@@ -3,7 +3,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Sign in | GITEX",
-  description: "Sign in to GITEX — National Hypercloud customer portal",
+  description: "Sign in to DeFiTech AiPortal customer portal",
 };
 
 export default function SignInPage() {

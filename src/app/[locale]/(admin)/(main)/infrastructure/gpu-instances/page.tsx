@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "GPU Instances | Tech National Hypercloud",
+  title: "GPU Instances | AiPortal",
   description:
     "Deploy and manage GPU-powered compute instances for AI, machine learning, and HPC workloads.",
 };

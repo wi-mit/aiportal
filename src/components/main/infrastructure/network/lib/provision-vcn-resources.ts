@@ -1,4 +1,4 @@
-import { NHAI_EARLY_ACCESS, isVcnNetworkingReadOnly } from "./nhai-network-policy";
+import { AIPORTAL_EARLY_ACCESS, isVcnNetworkingReadOnly } from "./aiportal-network-policy";
 import type { VcnCreateFormValues } from "./schema";
 import {
   estimateAvailableIps,
@@ -57,7 +57,7 @@ export function buildProvisionedVcnBundle(
     searchDomainType: form.dnsSearchDomainType ?? "vcn",
     customSearchDomain:
       form.dnsSearchDomainType === "custom" ? form.customDnsSearchDomain?.trim() : undefined,
-    readOnly: isVcnNetworkingReadOnly() || NHAI_EARLY_ACCESS,
+    readOnly: isVcnNetworkingReadOnly() || AIPORTAL_EARLY_ACCESS,
   };
 
   const routeTables: RouteTableRecord[] = [
@@ -83,7 +83,7 @@ export function buildProvisionedVcnBundle(
       id: defaultSecurityListId,
       vcnId: meta.vcnId,
       name: `${trimmedName}-default-deny`,
-      displayName: "Default Deny (NHAI)",
+      displayName: "Default Deny (AiPortal)",
       isDefault: true,
       rules: [],
       createdAt: now,

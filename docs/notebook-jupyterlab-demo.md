@@ -1,6 +1,6 @@
 # Notebook JupyterLab local demo
 
-This guide explains how to run a **real** JupyterLab server for the Tech National Hypercloud customer portal notebook demo. The portal continues to simulate cloud notebook lifecycle; **Python execution** happens only in this local Jupyter container.
+This guide explains how to run a **real** JupyterLab server for the AiPortal customer portal notebook demo. The portal continues to simulate cloud notebook lifecycle; **Python execution** happens only in this local Jupyter container.
 
 ## What JupyterLab is
 
@@ -39,7 +39,7 @@ JupyterLab is a browser-based environment for notebooks, code, and files. The po
 In a new Python 3 notebook:
 
 ```python
-print("Hello from Tech National Hypercloud!")
+print("Hello from AiPortal!")
 ```
 
 Run the cell and confirm printed output. Save the notebook under `/home/jovyan/work` (persisted in the `jupyter-demo-work` volume).

@@ -71,7 +71,7 @@ export default function RateFormDialog({
     PORTAL_RATE_PRESETS["gpu-as-service"].serviceType,
   );
   const [meterKey, setMeterKey] = useState(PORTAL_RATE_PRESETS["gpu-as-service"].meterKey);
-  const [regionId, setRegionId] = useState("du-dso-dubai");
+  const [regionId, setRegionId] = useState("aiportal-dso-dubai");
   const [unit, setUnit] = useState(PORTAL_RATE_PRESETS["gpu-as-service"].unit);
   const [rateBasis, setRateBasis] = useState(PORTAL_RATE_PRESETS["gpu-as-service"].rateBasis);
   const [amountUsd, setAmountUsd] = useState("");
@@ -102,7 +102,7 @@ export default function RateFormDialog({
       setPortalService("gpu-as-service");
       setServiceType(preset.serviceType);
       setMeterKey(preset.meterKey);
-      setRegionId("du-dso-dubai");
+      setRegionId("aiportal-dso-dubai");
       setUnit(preset.unit);
       setRateBasis(preset.rateBasis);
       setAmountUsd("0");

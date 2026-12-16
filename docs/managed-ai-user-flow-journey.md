@@ -1,6 +1,6 @@
 # Managed AI — User flow & journey (full detail)
 
-Documentation for the **Managed AI** early-access experience in Tech National Hypercloud. Implementation lives under `src/app/[locale]/(admin)/(main)/ai-models/managed-ai` and `src/components/main/ai-models/managed-ai`.
+Documentation for the **Managed AI** early-access experience in AiPortal. Implementation lives under `src/app/[locale]/(admin)/(main)/ai-models/managed-ai` and `src/components/main/ai-models/managed-ai`.
 
 **URL convention:** All paths below are **suffix only**. Prepend `/{locale}` (e.g. `/en/ai-models/managed-ai`). Locales configured in `src/i18n/routing.ts` (`localePrefix: "always"`).
 
@@ -336,7 +336,7 @@ RTL: layout uses logical properties app-wide; Managed AI follows shared patterns
 
 | Area | Relationship |
 |------|----------------|
-| **Model catalog / MaaS deploy** | Separate NHAI model deploy wizard; Managed AI does not create `ModelDeploymentRecord` |
+| **Model catalog / MaaS deploy** | Separate AiPortal model deploy wizard; Managed AI does not create `ModelDeploymentRecord` |
 | **Model Serving harness** | Separate PaaS harness path; Managed AI endpoints are `ManagedAiEndpoint` demo rows |
 | **Playground** | Independent simulated chat; not wired to Managed AI endpoints |
 | **Budgets / API keys** | Org-level controls; cross-linked in other wizards, not on Managed AI hub today |

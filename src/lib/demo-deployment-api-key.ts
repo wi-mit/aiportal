@@ -6,7 +6,7 @@ export interface DemoApiKeyRegistration {
   resourceType: DemoResourceType;
   deploymentId: string;
   secretHash: string;
-  /** Short display label, e.g. gitex_nhai_••••a1b2c3 */
+  /** Short display label, e.g. gitex_aiportal_••••a1b2c3 */
   fingerprint: string;
   status: DemoApiKeyStatus;
   createdAt: string;
@@ -20,8 +20,8 @@ export type DemoKeyValidationResult =
   | "wrong-deployment"
   | "revoked";
 
-const STORAGE_KEY = "nhai:demo-deployment-api-keys";
-const STORAGE_EVENT = "nhai:demo-deployment-api-keys-changed";
+const STORAGE_KEY = "aiportal:demo-deployment-api-keys";
+const STORAGE_EVENT = "aiportal:demo-deployment-api-keys-changed";
 
 export function generateDemoApiKeyValue(): string {
   const bytes = new Uint8Array(18);
@@ -33,7 +33,7 @@ export function generateDemoApiKeyValue(): string {
     }
   }
   const segment = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-  return `gitex_nhai_${segment}`;
+  return `gitex_aiportal_${segment}`;
 }
 
 export async function hashDemoApiKeySecret(secret: string): Promise<string> {
@@ -55,15 +55,24 @@ export async function hashDemoApiKeySecret(secret: string): Promise<string> {
 }
 
 export function formatDemoKeyFingerprint(secretHash: string): string {
-  return `gitex_nhai_••••${secretHash.slice(-6)}`;
+  return `gitex_aiportal_••••${secretHash.slice(-6)}`;
 }
+
+const LEGACY_STORAGE_KEY = "nhai:demo-deployment-api-keys";
 
 function readAll(): DemoApiKeyRegistration[] {
   if (typeof window === "undefined") {
     return [];
   }
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    let raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      raw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (raw) {
+        window.localStorage.setItem(STORAGE_KEY, raw);
+        window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+      }
+    }
     if (!raw) {
       return [];
     }
@@ -144,7 +153,9 @@ export async function validateDemoApiKey(
   }
   const lower = trimmed.toLowerCase();
   const formatOk =
-    lower.startsWith("gitex_nhai_") || trimmed.startsWith("GITEX_sk_");
+    lower.startsWith("gitex_aiportal_") ||
+    lower.startsWith("gitex_nhai_") ||
+    trimmed.startsWith("GITEX_sk_");
   if (!formatOk) {
     return "invalid";
   }

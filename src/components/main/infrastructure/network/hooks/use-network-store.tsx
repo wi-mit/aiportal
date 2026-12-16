@@ -45,11 +45,12 @@ import {
   canEditRouteTables,
   canEditSecurityLists,
   isPublicSubnetOptionEnabled,
-} from "../lib/nhai-network-policy";
+} from "../lib/aiportal-network-policy";
 import {
   isCidrWithinVcnSpace,
   normalizeVcnRecord,
 } from "../lib/vcn-cidr";
+import { migrateLegacyDnsDomain } from "../lib/validate-cidr";
 import { buildProvisionedVcnBundle } from "../lib/provision-vcn-resources";
 import {
   buildDemoDnsDomain,
@@ -69,18 +70,38 @@ type PersistedNetwork = {
   gateways: GatewayRecord[];
 };
 
+function normalizeRegionId(regionId: string): string {
+  return regionId === "du-dso-dubai" ? "aiportal-dso-dubai" : regionId;
+}
+
+function migrateVcnBranding(v: VcnRecord): VcnRecord {
+  const regionIds = v.regionIds.map(normalizeRegionId);
+  const dnsDomainName = migrateLegacyDnsDomain(v.dnsDomainName);
+  let next = v;
+  if (regionIds.some((id, i) => id !== v.regionIds[i])) {
+    next = { ...next, regionIds };
+  }
+  if (dnsDomainName !== v.dnsDomainName) {
+    next = { ...next, dnsDomainName };
+  }
+  return next;
+}
+
 function loadPersisted(): PersistedNetwork {
   const vcnsRaw = readJsonStorage<VcnRecord[]>(NETWORK_STORAGE_KEYS.vcns, SEED_VCNS);
-  const vcns = vcnsRaw.map((v) => normalizeVcnRecord(v as VcnRecord & { cidr?: string }));
+  const vcns = vcnsRaw
+    .map((v) => normalizeVcnRecord(v as VcnRecord & { cidr?: string }))
+    .map(migrateVcnBranding);
   const subnetsRaw = readJsonStorage<SubnetRecord[]>(NETWORK_STORAGE_KEYS.subnets, SEED_SUBNETS);
   const subnets = subnetsRaw.map((s) => ({
     ...s,
+    regionId: normalizeRegionId(s.regionId),
     securityListId: s.securityListId ?? `seclist-${s.vcnId}-deny`,
     routeTableId: s.routeTableId ?? `rt-${s.vcnId}-default`,
     isPublic: s.isPublic ?? false,
     dnsResolutionEnabled: s.dnsResolutionEnabled ?? true,
   }));
-  return {
+  const result = {
     vcns: vcns.map((v) => ({
       ...v,
       networkingType: v.networkingType ?? "virtual-cloud-networking",
@@ -96,6 +117,8 @@ function loadPersisted(): PersistedNetwork {
     ),
     gateways: readJsonStorage(NETWORK_STORAGE_KEYS.gateways, SEED_GATEWAYS),
   };
+
+  return result;
 }
 
 function persistAll(data: PersistedNetwork) {
@@ -200,6 +223,11 @@ export function NetworkProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     apply(loadPersisted());
     setHydrated(true);
+    const onReset = () => {
+      apply(loadPersisted());
+    };
+    window.addEventListener("portal-demo-storage-reset", onReset);
+    return () => window.removeEventListener("portal-demo-storage-reset", onReset);
   }, [apply]);
 
   const refreshFromStorage = useCallback(() => {

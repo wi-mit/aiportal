@@ -2,7 +2,7 @@ import FileSystemCreationWizard from "@/components/main/storage/file-systems/cre
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Create File System | Tech National Hypercloud",
+  title: "Create File System | AiPortal",
 };
 
 export default function Page() {
