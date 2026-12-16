@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
     }
 
     const cfg = getRafayConfig();
-    let projectId = body?.projectId?.trim() || cfg.defaultProjectId;
+    let projectId = body?.projectId?.trim() || cfg?.projectId || "";
     let projectName = body?.projectName?.trim() || projectId;
 
     if (!projectId) {

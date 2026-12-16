@@ -1,4 +1,8 @@
-import { createComputeTelemetrySnapshot } from "@/components/main/compute/lib/instance-telemetry";
+import { getComputeShape } from "@/components/main/compute/catalog/compute-shapes";
+import {
+  createComputeTelemetrySnapshot,
+  estimateGpuVramTotalGb,
+} from "@/components/main/compute/lib/instance-telemetry";
 import type {
   ComputeInstanceRecord,
   ComputeLifecycleStatus,
@@ -32,6 +36,8 @@ export function mapRafayClusterToComputeInstance(
   projectName?: string,
 ): ComputeInstanceRecord {
   const createdAt = cluster.created_at || new Date().toISOString();
+  const updatedAt = cluster.modified_at || createdAt;
+  const instanceId = `rafay-${cluster.id}`;
   const lifecycleStatus = mapClusterStatus(cluster);
   const firstNode = cluster.nodes?.[0];
   const privateIpv4 = firstNode?.private_ip || "—";
@@ -47,10 +53,15 @@ export function mapRafayClusterToComputeInstance(
     ...(cluster.cluster_type ? [{ key: "cluster_type", value: cluster.cluster_type }] : []),
   ];
 
+  const shape = getComputeShape(shapeId);
+  const vramGb = estimateGpuVramTotalGb(shape);
+  const ramGb = shape?.memoryGB ?? 64;
+
   return {
-    id: `rafay-${cluster.id}`,
+    id: instanceId,
     organizationId: "org-rafay",
     createdAt,
+    updatedAt,
     lifecycleStatus,
     form: {
       instanceName: cluster.name,
@@ -70,7 +81,7 @@ export function mapRafayClusterToComputeInstance(
       sshPublicKey: "",
       nsgIds: [],
       tags,
-    } as ComputeInstanceRecord["form"],
+    } as unknown as ComputeInstanceRecord["form"],
     network: {
       vpcId: "vcn-rafay-default",
       subnetId: "subnet-rafay-private",
@@ -87,7 +98,7 @@ export function mapRafayClusterToComputeInstance(
     nfsMounts: [],
     placementPreferences: [],
     tags,
-    telemetry: createComputeTelemetrySnapshot(shapeId, lifecycleStatus),
+    telemetry: createComputeTelemetrySnapshot(instanceId, vramGb, ramGb),
     activity: [
       {
         id: `act-rafay-${cluster.id}`,

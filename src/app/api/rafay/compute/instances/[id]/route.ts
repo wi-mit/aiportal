@@ -26,7 +26,8 @@ export async function GET(
     const clusterId = stripRafayPrefix(id);
     const projectId =
       request.nextUrl.searchParams.get("projectId")?.trim() ||
-      getRafayConfig().defaultProjectId;
+      getRafayConfig()?.projectId ||
+      "";
 
     if (!projectId) {
       return NextResponse.json(
@@ -71,7 +72,8 @@ export async function DELETE(
     const clusterId = stripRafayPrefix(id);
     const projectId =
       request.nextUrl.searchParams.get("projectId")?.trim() ||
-      getRafayConfig().defaultProjectId;
+      getRafayConfig()?.projectId ||
+      "";
 
     if (!projectId) {
       return NextResponse.json(
