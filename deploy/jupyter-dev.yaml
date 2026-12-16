@@ -141,3 +141,13 @@ spec:
                 name: jupyter
                 port:
                   number: 8888
+    - host: jupyter-ap.defitech.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jupyter
+                port:
+                  number: 8888

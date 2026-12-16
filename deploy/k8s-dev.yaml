@@ -68,7 +68,7 @@ spec:
             - name: AI_MODEL
               value: "qwen2.5:7b"
             - name: JUPYTER_DEMO_PUBLIC_URL
-              value: "https://jupyter-nhai.defitech.net/lab"
+              value: "https://jupyter-ap.defitech.net/lab"
             - name: JUPYTER_DEMO_HEALTH_URL
               value: "http://jupyter.ap.svc.cluster.local:8888"
             - name: JUPYTER_DEMO_NOTEBOOK_ID
@@ -138,7 +138,7 @@ spec:
             - name: AI_MODEL
               value: "qwen2.5:7b"
             - name: JUPYTER_DEMO_PUBLIC_URL
-              value: "https://jupyter-nhai.defitech.net/lab"
+              value: "https://jupyter-ap.defitech.net/lab"
             - name: JUPYTER_DEMO_HEALTH_URL
               value: "http://jupyter.ap.svc.cluster.local:8888"
             - name: JUPYTER_DEMO_NOTEBOOK_ID

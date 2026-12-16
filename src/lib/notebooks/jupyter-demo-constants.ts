@@ -3,10 +3,10 @@ export const DEFAULT_JUPYTER_DEMO_NOTEBOOK_ID = "nb-vision-lab";
 
 /** Notebook “Compartment access” / Notebook Access URL — fixed production JupyterLab entry. */
 export const NOTEBOOK_JUPYTER_LAB_PUBLIC_URL =
-  "https://jupyter-nhai.defitech.net/lab" as const;
+  "https://jupyter-ap.defitech.net/lab" as const;
 
 export const NOTEBOOK_JUPYTER_LAB_HEALTH_ORIGIN =
-  "https://jupyter-nhai.defitech.net" as const;
+  "https://jupyter-ap.defitech.net" as const;
 
 /** Shown in portal when `JUPYTER_PREFER_HARDCODED_DEMO` is true (default). */
 export const HARDCODED_JUPYTER_DEMO_PUBLIC_URL = NOTEBOOK_JUPYTER_LAB_PUBLIC_URL;

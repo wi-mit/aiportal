@@ -69,7 +69,7 @@ Files in the named volume survive container restarts. Deleting a **mock notebook
 
    On k8s-dev the portal uses:
 
-   - `JUPYTER_DEMO_PUBLIC_URL=https://jupyter-nhai.defitech.net/lab`
+   - `JUPYTER_DEMO_PUBLIC_URL=https://jupyter-ap.defitech.net/lab`
    - `JUPYTER_DEMO_HEALTH_URL=http://jupyter.ap.svc.cluster.local:8888`
    - `JUPYTER_DEMO_NOTEBOOK_ID=nb-vision-lab`
 
