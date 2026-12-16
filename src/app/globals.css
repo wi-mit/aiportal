@@ -1,0 +1,1811 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/forms";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Poppins — DeFiTech brand typeface (Latin + Latin Extended subsets) */
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins/poppins-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins/poppins-latin-ext-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins/poppins-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins/poppins-latin-ext-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins/poppins-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins/poppins-latin-ext-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins/poppins-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins/poppins-latin-ext-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins/poppins-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/poppins/poppins-latin-ext-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@theme {
+  --font-*: initial;
+  --font-inter: Poppins, ui-sans-serif, system-ui, sans-serif;
+  --font-duco: Poppins, ui-sans-serif, system-ui, sans-serif;
+
+  --app-shell-footer-height: 3.5rem;
+  --wizard-action-dock-height: 5.5rem;
+  --wizard-summary-sticky-top: 1.5rem;
+  --wizard-summary-chrome: 10rem;
+  /* Fallback before JS measures the main scrollport; avoids scroll-time height churn. */
+  --wizard-summary-max-h: calc(
+    100dvh - var(--app-header-height, 3.5rem) -
+      var(--app-shell-footer-height, 3.5rem) -
+      var(--wizard-summary-sticky-top) - 1rem
+  );
+
+  /* DeFiTech: X = square mark height; minimum clear space = ½ X on all sides */
+  --brand-mark-height: 2.375rem;
+  --brand-lockup-clear-space: calc(var(--brand-mark-height) / 2);
+
+  --breakpoint-*: initial;
+  --breakpoint-2xsm: 375px;
+  --breakpoint-xsm: 425px;
+  --breakpoint-3xl: 2000px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --text-heading-one: 64px;
+  --text-heading-one--line-height: 80px;
+  --text-heading-two: 56px;
+  --text-heading-two--line-height: 72px;
+  --text-heading-three: 48px;
+  --text-heading-three--line-height: 60px;
+  --text-heading-four: 40px;
+  --text-heading-four--line-height: 48px;
+  --text-heading-five: 32px;
+  --text-heading-five--line-height: 40px;
+  --text-heading-six: 24px;
+  --text-heading-six--line-height: 32px;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 30px;
+  --text-title-sm: 18px;
+  --text-title-sm--line-height: 28px;
+
+  /* Cap component corners at md (6px); sm stays smaller for nested elements */
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.375rem;
+
+  --color-current: currentColor;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-black: #131b26;
+  --color-subtext: #334155;
+  --color-surface-elevated-dark: #1a2332;
+
+  /* Primary DeFiTech Blue — #1C8FE3 at brand-500, dark slate #131B26 for nav bar */
+  --color-brand-50: rgba(236, 246, 254, 1);
+  --color-brand-100: rgba(210, 234, 252, 1);
+  --color-brand-200: rgba(163, 212, 249, 1);
+  --color-brand-300: rgba(105, 185, 244, 1);
+  --color-brand-400: rgba(56, 162, 237, 1);
+  --color-brand-500: rgba(28, 143, 227, 1);
+  --color-brand-600: rgba(22, 119, 194, 1);
+  --color-brand-700: rgba(18, 94, 155, 1);
+  --color-brand-800: rgba(16, 73, 122, 1);
+  --color-brand-900: rgba(19, 27, 38, 1);
+  --color-brand-950: rgba(13, 19, 28, 1);
+  --color-brand-tint: #1c8fe31a;
+  --color-brand-nav-bar: #131b26;
+  --color-brand-header-avatar: var(--color-brand-500);
+
+  /* Secondary brand — DeFiTech Sky Blue #0EA5E9 */
+  --color-brand-magenta-50: rgba(240, 249, 255, 1);
+  --color-brand-magenta-100: rgba(224, 242, 254, 1);
+  --color-brand-magenta-200: rgba(186, 230, 253, 1);
+  --color-brand-magenta-300: rgba(125, 211, 252, 1);
+  --color-brand-magenta-400: rgba(56, 189, 248, 1);
+  --color-brand-magenta-500: rgba(14, 165, 233, 1);
+  --color-brand-magenta-600: rgba(2, 132, 199, 1);
+  --color-brand-magenta-700: rgba(3, 105, 161, 1);
+  --color-brand-magenta-800: rgba(7, 89, 133, 1);
+  --color-brand-magenta-900: rgba(12, 74, 110, 1);
+  --color-brand-magenta-950: rgba(8, 47, 73, 1);
+  --color-brand-magenta-tint: #0ea5e91a;
+
+  /* Secondary brand — DeFiTech Ice Blue #38BDF8 */
+  --color-brand-cyan-50: rgba(240, 249, 255, 1);
+  --color-brand-cyan-100: rgba(224, 242, 254, 1);
+  --color-brand-cyan-200: rgba(186, 230, 253, 1);
+  --color-brand-cyan-300: rgba(125, 211, 252, 1);
+  --color-brand-cyan-400: rgba(56, 189, 248, 1);
+  --color-brand-cyan-500: rgba(38, 141, 216, 1);
+  --color-brand-cyan-600: rgba(29, 116, 184, 1);
+  --color-brand-cyan-700: rgba(23, 93, 148, 1);
+  --color-brand-cyan-800: rgba(19, 73, 117, 1);
+  --color-brand-cyan-900: rgba(15, 55, 89, 1);
+  --color-brand-cyan-950: rgba(11, 36, 59, 1);
+  --color-brand-cyan-tint: #268dd81a;
+
+  /* Secondary brand — DeFiTech Deep Cobalt #2563EB */
+  --color-brand-purple-50: rgba(239, 246, 255, 1);
+  --color-brand-purple-100: rgba(219, 234, 254, 1);
+  --color-brand-purple-200: rgba(191, 219, 254, 1);
+  --color-brand-purple-300: rgba(147, 197, 253, 1);
+  --color-brand-purple-400: rgba(96, 165, 250, 1);
+  --color-brand-purple-500: rgba(37, 99, 235, 1);
+  --color-brand-purple-600: rgba(29, 78, 216, 1);
+  --color-brand-purple-700: rgba(30, 64, 175, 1);
+  --color-brand-purple-800: rgba(30, 58, 138, 1);
+  --color-brand-purple-900: rgba(23, 37, 84, 1);
+  --color-brand-purple-950: rgba(15, 23, 42, 1);
+  --color-brand-purple-tint: #2563eb1a;
+  --color-btn-brand-outline-fill: var(--color-white);
+
+  --color-dashboard-hero-surface-start: #f4f8fc;
+  --color-dashboard-hero-surface-end: #e2effa;
+  --background-image-dashboard-hero-surface: linear-gradient(
+    135deg,
+    var(--color-dashboard-hero-surface-start) 0%,
+    var(--color-dashboard-hero-surface-end) 100%
+  );
+
+  --background-image-brand-gradient-spectrum: linear-gradient(
+    90deg,
+    var(--color-brand-magenta-500) 0%,
+    var(--color-brand-purple-500) 28%,
+    var(--color-brand-500) 58%,
+    var(--color-brand-cyan-500) 100%
+  );
+  --background-image-brand-gradient-spectrum-from-nav: linear-gradient(
+    90deg,
+    var(--color-brand-500) 0%,
+    var(--color-brand-500) 8%,
+    var(--color-brand-magenta-500) 22%,
+    var(--color-brand-purple-500) 42%,
+    var(--color-brand-cyan-500) 100%
+  );
+  --background-image-brand-gradient-hero: var(
+    --background-image-brand-gradient-spectrum
+  );
+  --background-image-brand-gradient-vertical: linear-gradient(
+    180deg,
+    var(--color-brand-cyan-500) 0%,
+    var(--color-brand-magenta-500) 100%
+  );
+  --background-image-brand-gradient-primary: linear-gradient(
+    45deg,
+    var(--color-brand-purple-500) 0%,
+    var(--color-brand-magenta-500) 67%,
+    var(--color-brand-magenta-500) 100%
+  );
+  --background-image-brand-gradient-primary-hover: linear-gradient(
+    45deg,
+    var(--color-brand-purple-600) 0%,
+    var(--color-brand-magenta-600) 67%,
+    var(--color-brand-magenta-600) 100%
+  );
+  --background-image-brand-gradient-tab-indicator: var(
+    --background-image-brand-gradient-primary
+  );
+
+  --color-tab-line-active: var(--color-brand-500);
+  --color-tab-line-active-fg-dark: var(--color-brand-200);
+  --color-tab-line-indicator: var(--color-tab-line-active);
+  --tab-line-indicator-height: 0.25rem;
+
+  --shadow-theme-md:
+    0px 4px 8px -2px rgba(16, 24, 40, 0.1),
+    0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-theme-lg:
+    0px 12px 16px -4px rgba(16, 24, 40, 0.08),
+    0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-theme-sm:
+    0px 1px 3px 0px rgba(16, 24, 40, 0.1),
+    0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+  --shadow-theme-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+  --shadow-theme-xl:
+    0px 20px 24px -4px rgba(16, 24, 40, 0.08),
+    0px 8px 8px -4px rgba(16, 24, 40, 0.03);
+  --shadow-datepicker: -5px 0 0 #262d3c, 5px 0 0 #262d3c;
+  --shadow-focus-ring: 0px 0px 0px 4px rgba(5, 43, 121, 0.12);
+  --shadow-slider-navigation:
+    0px 1px 2px 0px rgba(16, 24, 40, 0.1), 0px 1px 3px 0px rgba(16, 24, 40, 0.1);
+  --shadow-tooltip:
+    0px 4px 6px -2px rgba(16, 24, 40, 0.05),
+    -8px 0px 20px 8px rgba(16, 24, 40, 0.05);
+
+  --drop-shadow-4xl:
+    0 35px 35px rgba(0, 0, 0, 0.25), 0 45px 65px rgba(0, 0, 0, 0.15);
+
+  --z-index-1: 1;
+  --z-index-9: 9;
+  --z-index-99: 99;
+  --z-index-999: 999;
+  --z-index-9999: 9999;
+  --z-index-99999: 99999;
+  --z-index-999999: 999999;
+
+  --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+  --animate-spin: spin 0.75s linear infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@keyframes app-loader-spin-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes provisioning-progress-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  body {
+    @apply relative z-1 bg-gray-50 font-inter font-normal dark:bg-gray-900;
+  }
+
+  [data-shell="header-full"] {
+    flex-direction: column;
+  }
+
+  #header-search::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .text-heading-one,
+  .text-heading-two,
+  .text-heading-three,
+  .text-heading-four,
+  .text-heading-five,
+  .text-heading-six {
+    @apply font-duco;
+  }
+
+  html[dir="rtl"] {
+    --background-image-brand-gradient-spectrum: linear-gradient(
+      270deg,
+      var(--color-brand-magenta-500) 0%,
+      var(--color-brand-purple-500) 28%,
+      var(--color-brand-500) 58%,
+      var(--color-brand-cyan-500) 100%
+    );
+    --background-image-brand-gradient-spectrum-from-nav: linear-gradient(
+      270deg,
+      var(--color-brand-500) 0%,
+      var(--color-brand-500) 8%,
+      var(--color-brand-magenta-500) 22%,
+      var(--color-brand-purple-500) 42%,
+      var(--color-brand-cyan-500) 100%
+    );
+  }
+
+  .dark {
+    --color-btn-brand-outline-fill: var(--color-gray-900);
+    --color-dashboard-hero-surface-start: var(--color-brand-900);
+    --color-dashboard-hero-surface-end: var(--color-brand-950);
+    --background-image-dashboard-hero-surface: linear-gradient(
+      135deg,
+      var(--color-dashboard-hero-surface-start) 0%,
+      var(--color-dashboard-hero-surface-end) 100%
+    );
+    --background-image-brand-gradient-spectrum: linear-gradient(
+      90deg,
+      var(--color-brand-magenta-700) 0%,
+      var(--color-brand-purple-700) 28%,
+      var(--color-brand-700) 58%,
+      var(--color-brand-cyan-700) 100%
+    );
+    --background-image-brand-gradient-spectrum-from-nav: linear-gradient(
+      90deg,
+      var(--color-brand-700) 0%,
+      var(--color-brand-700) 8%,
+      var(--color-brand-magenta-700) 22%,
+      var(--color-brand-purple-700) 42%,
+      var(--color-brand-cyan-700) 100%
+    );
+    --background-image-brand-gradient-primary: linear-gradient(
+      45deg,
+      var(--color-brand-purple-700) 0%,
+      var(--color-brand-magenta-700) 67%,
+      var(--color-brand-magenta-700) 100%
+    );
+    --background-image-brand-gradient-primary-hover: linear-gradient(
+      45deg,
+      var(--color-brand-purple-800) 0%,
+      var(--color-brand-magenta-800) 67%,
+      var(--color-brand-magenta-800) 100%
+    );
+    --color-tab-line-indicator: var(--color-brand-400);
+  }
+
+  html[dir="rtl"].dark,
+  .dark[dir="rtl"] {
+    --background-image-brand-gradient-spectrum: linear-gradient(
+      270deg,
+      var(--color-brand-magenta-700) 0%,
+      var(--color-brand-purple-700) 28%,
+      var(--color-brand-700) 58%,
+      var(--color-brand-cyan-700) 100%
+    );
+    --background-image-brand-gradient-spectrum-from-nav: linear-gradient(
+      270deg,
+      var(--color-brand-700) 0%,
+      var(--color-brand-700) 8%,
+      var(--color-brand-magenta-700) 22%,
+      var(--color-brand-purple-700) 42%,
+      var(--color-brand-cyan-700) 100%
+    );
+  }
+}
+
+@utility menu-item {
+  @apply relative flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium;
+}
+
+@utility menu-item-active {
+  @apply bg-brand-50 text-brand-500 dark:bg-brand-500/18 dark:text-brand-200 dark:ring-1 dark:ring-brand-500/25 dark:ring-inset;
+}
+
+@utility menu-item-inactive {
+  @apply text-gray-700 group-hover:text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300;
+}
+
+@utility menu-item-icon {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400;
+}
+
+@utility menu-item-icon-active {
+  @apply text-brand-500 dark:text-brand-200;
+}
+
+@utility menu-item-icon-inactive {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300;
+}
+
+@utility menu-item-arrow {
+  @apply relative;
+}
+
+@utility menu-item-arrow-active {
+  @apply rotate-180 text-brand-500 dark:text-brand-200;
+}
+
+@utility menu-item-arrow-inactive {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300;
+}
+
+@utility menu-dropdown-item {
+  @apply relative flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium;
+}
+
+@utility menu-dropdown-item-text-only {
+  @apply relative flex w-full items-center gap-0 rounded-md px-3 py-2 text-sm font-medium;
+}
+
+@utility menu-submenu {
+  @apply ms-7 mt-2 flex flex-col gap-0.5 border-s border-gray-200 ps-3 dark:border-gray-600;
+}
+
+@utility menu-dropdown-item-active {
+  @apply bg-brand-50 font-medium text-brand-500 dark:border-s-2 dark:border-brand-200 dark:bg-brand-500/18 dark:font-semibold dark:text-brand-100;
+}
+
+@utility menu-dropdown-item-inactive {
+  @apply text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5;
+}
+
+@utility menu-dropdown-badge {
+  @apply block rounded-full px-2.5 py-0.5 text-xs font-medium text-brand-cyan-600 uppercase dark:text-brand-cyan-500;
+}
+
+@utility menu-dropdown-badge-active {
+  @apply bg-brand-cyan-100 dark:bg-brand-cyan-500/20;
+}
+
+@utility menu-dropdown-badge-inactive {
+  @apply bg-brand-cyan-50 group-hover:bg-brand-cyan-100 dark:bg-brand-cyan-500/15 dark:group-hover:bg-brand-cyan-500/20;
+}
+
+@utility menu-dropdown-badge-pro {
+  @apply block rounded-full px-2.5 py-0.5 text-xs font-medium text-brand-600 uppercase dark:text-brand-200;
+}
+
+@utility menu-dropdown-badge-pro-active {
+  @apply bg-brand-100 dark:bg-brand-500/20;
+}
+
+@utility menu-dropdown-badge-pro-inactive {
+  @apply bg-brand-50 group-hover:bg-brand-100 dark:bg-brand-500/15 dark:group-hover:bg-brand-500/20;
+}
+
+@utility no-scrollbar {
+  /* Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@utility custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+
+  &::-webkit-scrollbar {
+    @apply size-2.5;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-gray-300;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}
+
+@utility custom-scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+
+  &::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-gray-300;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}
+
+/* GPU creation wizard — main step + nested accordion panels (Base UI measured height) */
+@utility gpu-wizard-accordion-panel {
+  @apply h-(--collapsible-panel-height) overflow-hidden;
+  transition-property: height, opacity;
+  transition-duration: 400ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+  &[data-ending-style] {
+    transition-duration: 400ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &[data-ending-style] {
+      transition: none;
+      transition-duration: 0ms;
+    }
+  }
+}
+
+@utility gpu-wizard-accordion-nested-panel {
+  @apply h-(--collapsible-panel-height) overflow-hidden;
+  transition-property: height, opacity;
+  transition-duration: 320ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+  &[data-ending-style] {
+    transition-duration: 280ms;
+    transition-timing-function: ease-in-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &[data-ending-style] {
+      transition: none;
+      transition-duration: 0ms;
+    }
+  }
+}
+
+@utility gpu-wizard-accordion-inner {
+  transition-property: opacity, transform;
+  transition-duration: 400ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transform: translateY(-0.25rem);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    transition-duration: 0ms;
+  }
+}
+
+@utility gpu-wizard-accordion-inner-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Brand gradient backgrounds (Power Plans spectrum) */
+@utility bg-brand-gradient-spectrum {
+  background-image: var(--background-image-brand-gradient-spectrum);
+}
+
+@utility bg-brand-gradient-spectrum-from-nav {
+  background-image: var(--background-image-brand-gradient-spectrum-from-nav);
+}
+
+@utility bg-brand-gradient-hero {
+  background-image: var(--background-image-brand-gradient-hero);
+}
+
+@utility bg-brand-gradient-vertical {
+  background-image: var(--background-image-brand-gradient-vertical);
+}
+
+@utility bg-brand-gradient-primary {
+  background-image: var(--background-image-brand-gradient-primary);
+}
+
+@utility bg-brand-gradient-primary-hover {
+  background-image: var(--background-image-brand-gradient-primary-hover);
+}
+
+@utility bg-brand-gradient-tab-indicator {
+  background-image: var(--background-image-brand-gradient-tab-indicator);
+}
+
+/** Active `TabsList variant="line"` underline (solid navy — marketing nav pattern). */
+@utility bg-tab-line-indicator {
+  background-color: var(--color-tab-line-indicator);
+}
+
+/** Progress fill: spectrum aligned to full track (magenta → purple → navy → cyan). */
+@utility progress-track-spectrum {
+  container-type: inline-size;
+}
+
+@utility progress-indicator-spectrum {
+  background-image: var(--background-image-brand-gradient-spectrum);
+  background-size: 100cqw 100%;
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+}
+
+html[dir="rtl"] .progress-indicator-spectrum {
+  background-position: 100% 50%;
+}
+
+@utility progress-indicator-warning {
+  @apply bg-linear-to-r from-brand-purple-400 to-brand-purple-500 rtl:bg-linear-to-l;
+}
+
+/** Label fill using the primary brand ramp (use on inner span, not the button host). */
+@utility text-brand-gradient-primary {
+  background-image: var(--background-image-brand-gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/** Inner label for `brandOutline` buttons (avoids full-button gradient paint). */
+@utility btn-brand-outline-label {
+  @apply relative z-[1] inline-flex min-w-0 items-center justify-center gap-[inherit] text-brand-gradient-primary;
+}
+
+/**
+ * Marketing secondary CTA — solid fill + gradient ring on ::before (above page, under label).
+ */
+@utility btn-brand-outline-surface {
+  @apply shadow-theme-xs;
+  position: relative;
+  isolation: isolate;
+  border-width: 2px;
+  border-color: transparent;
+  background-color: var(--color-btn-brand-outline-fill);
+  background-image: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background-image: var(--background-image-brand-gradient-primary);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+
+  &:not(:has(.btn-brand-outline-label)) {
+    @apply text-brand-gradient-primary !bg-clip-text;
+  }
+}
+
+/* Hover fill must override Button base `bg-clip-padding` (see button.tsx). */
+@layer components {
+  :is(button, a).btn-brand-outline-surface:hover {
+    background-color: transparent !important;
+    background-image: var(
+      --background-image-brand-gradient-primary-hover
+    ) !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+  }
+
+  :is(button, a).btn-brand-outline-surface:hover::before {
+    opacity: 0 !important;
+  }
+
+  :is(button, a).btn-brand-outline-surface:hover .btn-brand-outline-label {
+    background-image: none !important;
+    color: var(--color-white) !important;
+    -webkit-text-fill-color: var(--color-white) !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+  }
+
+  :is(button, a).btn-brand-outline-surface:hover:not(
+      :has(.btn-brand-outline-label)
+    ) {
+    color: var(--color-white) !important;
+    -webkit-text-fill-color: var(--color-white) !important;
+    background-image: var(
+      --background-image-brand-gradient-primary-hover
+    ) !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+  }
+}
+
+/* Reserve vertical scrollbar width on long-lived scrollports (avoids layout shift when overflow toggles). */
+@utility scrollbar-gutter-stable {
+  scrollbar-gutter: stable;
+}
+
+/** Continuous rotation for loading indicators (keyframes name ≠ utility name). */
+@utility app-loader-spin {
+  animation: app-loader-spin-turn 0.75s linear infinite;
+  transform-origin: center;
+}
+
+@layer components {
+  .app-loader-spin {
+    animation: app-loader-spin-turn 0.75s linear infinite;
+    transform-origin: center;
+  }
+}
+
+@utility provisioning-progress-fill {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-brand-500) 0%,
+    var(--color-brand-400) 40%,
+    var(--color-brand-cyan-500) 50%,
+    var(--color-brand-400) 60%,
+    var(--color-brand-500) 100%
+  );
+  background-size: 200% 100%;
+  animation: provisioning-progress-shimmer 2.5s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-image: none;
+  }
+}
+
+@utility provisioning-step-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: provisioning-step-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes provisioning-step-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--color-brand-500) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--color-brand-500) 18%, transparent);
+  }
+}
+
+/* Admin main scroll shell — inline-size container for strip breakout */
+@utility app-admin-main-shell {
+  container-type: inline-size;
+  container-name: admin-main;
+}
+
+/* Support chat widget only (page layout matches other admin routes). */
+@utility support-chat-box {
+  @apply min-h-[32rem] min-w-0 overflow-hidden;
+  height: min(40rem, calc(100dvh - 16rem));
+  max-height: min(40rem, calc(100dvh - 16rem));
+}
+
+/* Top admin / auth navigation bar (darker navy than UI primary) */
+@utility bg-brand-nav {
+  background-color: var(--color-brand-nav-bar);
+}
+
+/* Thin horizontal brand strips (header + page hero) */
+@utility brand-gradient-strip {
+  @apply box-border h-2 max-w-none shrink-0 rounded-none bg-brand-gradient-spectrum;
+  width: 100cqi;
+  margin-inline: calc((100% - 100cqi) / 2);
+}
+
+@utility brand-gradient-strip-spectrum {
+  @apply brand-gradient-strip;
+}
+
+/* Page hero + breadcrumb bands */
+@utility bg-dashboard-hero-surface {
+  background-color: var(--color-dashboard-hero-surface-start);
+  background-image: var(--background-image-dashboard-hero-surface);
+}
+
+@utility dashboard-hero-bleed-surface {
+  @apply box-border max-w-none shrink-0 border-b border-gray-200 px-3 pt-4 pb-5 sm:px-4 sm:pt-5 sm:pb-6 md:px-6 dark:border-gray-800;
+  @apply bg-dashboard-hero-surface;
+  width: 100cqi;
+  margin-inline: calc((100% - 100cqi) / 2);
+
+  & [data-slot="breadcrumb-link"] {
+    @apply text-brand-600! hover:text-brand-500! dark:text-brand-200! dark:hover:text-brand-100!;
+  }
+
+  & [data-slot="breadcrumb-page"] {
+    @apply text-brand-700! dark:text-brand-200!;
+  }
+
+  & [data-slot="breadcrumb-separator"] {
+    @apply text-brand-300! dark:text-brand-600!;
+  }
+
+  & [data-slot="breadcrumb-list"] {
+    @apply text-brand-600 dark:text-brand-300;
+  }
+
+  & .dashboard-hero-crumb-trail a {
+    @apply text-brand-600! hover:text-brand-500! dark:text-brand-200! dark:hover:text-brand-100!;
+  }
+
+  & .dashboard-hero-crumb-trail .dashboard-hero-crumb-current {
+    @apply text-brand-700! dark:text-brand-200!;
+  }
+}
+
+@utility dashboard-hero-bleed {
+  @apply -mt-4 mb-6 w-full md:-mt-6;
+}
+
+@utility dashboard-breadcrumb-band {
+  @apply -mt-4 mb-6 box-border max-w-none shrink-0 border-b border-gray-200 px-4 py-4 md:-mt-6 md:px-6 dark:border-gray-800;
+  @apply bg-dashboard-hero-surface;
+  width: 100cqi;
+  margin-inline: calc((100% - 100cqi) / 2);
+
+  & [data-slot="breadcrumb-link"] {
+    @apply text-brand-600! hover:text-brand-500! dark:text-brand-200! dark:hover:text-brand-100!;
+  }
+
+  & [data-slot="breadcrumb-page"] {
+    @apply text-brand-700! dark:text-brand-200!;
+  }
+
+  & [data-slot="breadcrumb-separator"] {
+    @apply text-brand-300! dark:text-brand-600!;
+  }
+
+  & .dashboard-hero-crumb-trail a {
+    @apply text-brand-600! hover:text-brand-500! dark:text-brand-200! dark:hover:text-brand-100!;
+  }
+
+  & .dashboard-hero-crumb-trail .dashboard-hero-crumb-current {
+    @apply text-brand-700! dark:text-brand-200!;
+  }
+}
+
+@utility dashboard-hero-on-gradient {
+  @apply text-white;
+
+  & [slot="breadcrumb-link"] {
+    @apply text-white/80! hover:text-white!;
+  }
+
+  & [data-slot="breadcrumb-page"] {
+    @apply text-white/55!;
+  }
+
+  & [data-slot="breadcrumb-separator"] {
+    @apply text-white/45;
+  }
+
+  & [data-slot="breadcrumb-list"] {
+    @apply text-white/55;
+  }
+
+  & h1,
+  & h2 {
+    @apply text-white;
+  }
+
+  & .dashboard-hero-subtitle {
+    @apply text-white/85;
+  }
+
+  & .dashboard-hero-crumb-trail a {
+    @apply text-white/80 hover:text-white;
+  }
+
+  & .dashboard-hero-crumb-trail .dashboard-hero-crumb-current {
+    @apply text-white/90;
+  }
+}
+
+@utility wizard-summary-aside {
+  @apply min-w-0 xl:flex xl:min-h-0 xl:flex-col xl:self-stretch;
+}
+
+@utility wizard-page-scrollpad {
+  @apply pb-[calc(var(--wizard-action-dock-height)+1rem)] [overflow-anchor:none] xl:pb-0;
+}
+
+@utility brand-du-logo {
+  height: var(--brand-mark-height);
+  min-height: var(--brand-mark-height);
+  width: auto;
+}
+
+/* PDF: ½×X margin on all sides of the lockup; cluster siblings use column-gap ½×X */
+@utility brand-lockup-exclusion {
+  margin-block: var(--brand-lockup-clear-space);
+  margin-inline-end: var(--brand-lockup-clear-space);
+  margin-inline-start: 0;
+}
+
+@utility brand-lockup-cluster {
+  column-gap: var(--brand-lockup-clear-space);
+}
+
+@utility app-surface-card {
+  @apply rounded-md border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3;
+}
+
+@utility app-surface-table {
+  @apply overflow-x-auto rounded-md border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3;
+}
+
+/* Readable brand text on dark content surfaces (navy brand-500 is too dark on gray-900) */
+@utility text-brand-emphasis {
+  @apply text-brand-500 dark:text-brand-200;
+}
+
+@utility text-brand-emphasis-muted {
+  @apply text-brand-600 dark:text-brand-300;
+}
+
+@utility text-brand-interactive {
+  @apply text-brand-500 dark:text-brand-100;
+}
+
+@utility text-icon-emphasis {
+  @apply text-brand-500 dark:text-brand-200;
+}
+
+/** Muted labels & secondary copy — kit dark grey `--color-subtext` (#333334) */
+@utility text-muted-foreground {
+  @apply text-subtext dark:text-gray-300;
+}
+
+@utility text-muted-foreground-sm {
+  @apply text-sm leading-6 text-subtext dark:text-gray-300;
+}
+
+@utility text-muted-foreground-xs {
+  @apply text-xs leading-5 text-subtext dark:text-gray-300;
+}
+
+/** Secondary descriptive copy (14px / 24px) — alias of muted-foreground-sm */
+@utility text-subtext-sm {
+  @apply text-muted-foreground-sm;
+}
+
+@utility dashboard-hero-subtitle {
+  @apply max-w-3xl text-subtext-sm;
+}
+
+@utility kpi-value-duco {
+  @apply font-duco font-semibold tracking-tight tabular-nums;
+}
+
+/* `TabsList variant="line"` — marketing nav active (navy label + solid underline) */
+[data-slot="tabs"][data-orientation="horizontal"]
+  [data-slot="tabs-list"][data-variant="line"]
+  [data-slot="tabs-trigger"] {
+  @apply text-muted-foreground;
+}
+
+[data-slot="tabs"][data-orientation="horizontal"]
+  [data-slot="tabs-list"][data-variant="line"]
+  [data-slot="tabs-trigger"]:hover {
+  @apply text-brand-emphasis-muted;
+}
+
+[data-slot="tabs"][data-orientation="horizontal"]
+  [data-slot="tabs-list"][data-variant="line"]
+  [data-slot="tabs-trigger"][data-active] {
+  @apply font-medium text-brand-emphasis;
+}
+
+[data-slot="tabs"][data-orientation="horizontal"]
+  [data-slot="tabs-list"][data-variant="line"]
+  [data-slot="tabs-trigger"]::after {
+  content: "";
+  @apply pointer-events-none absolute inset-x-3 bottom-0 h-1 origin-center scale-x-75 bg-tab-line-indicator opacity-0 transition duration-200 ease-out;
+}
+
+[data-slot="tabs"][data-orientation="horizontal"]
+  [data-slot="tabs-list"][data-variant="line"]
+  [data-slot="tabs-trigger"][data-active]::after {
+  @apply scale-x-100 opacity-100;
+}
+
+[data-slot="tabs"][data-orientation="vertical"]
+  [data-slot="tabs-list"][data-variant="line"]
+  [data-slot="tabs-trigger"][data-active] {
+  @apply border-brand-500 font-medium text-brand-emphasis dark:border-brand-400;
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: var(--color-gray-600) transparent;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gray-600;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+.dark .custom-scrollbar-thin {
+  scrollbar-color: var(--color-gray-600) transparent;
+}
+
+.dark .custom-scrollbar-thin::-webkit-scrollbar-thumb {
+  @apply bg-gray-600;
+}
+
+.dark .custom-scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+@layer utilities {
+  [data-shell="header-full"] [data-slot="sidebar-container"] {
+    top: var(--app-header-height) !important;
+    bottom: auto !important;
+    height: calc(100svh - var(--app-header-height)) !important;
+    max-height: calc(100svh - var(--app-header-height)) !important;
+  }
+
+  [data-shell="header-full"] [data-mobile="true"] {
+    top: var(--app-header-height) !important;
+    bottom: 0 !important;
+    height: calc(100svh - var(--app-header-height)) !important;
+    max-height: calc(100svh - var(--app-header-height)) !important;
+    width: min(18.125rem, calc(100vw - 1rem)) !important;
+    max-width: min(18.125rem, calc(100vw - 1rem)) !important;
+  }
+
+  /* For Remove Date Icon */
+  input[type="date"]::-webkit-inner-spin-button,
+  input[type="time"]::-webkit-inner-spin-button,
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    display: none;
+    -webkit-appearance: none;
+  }
+}
+
+/* third-party libraries CSS */
+.apexcharts-legend-text {
+  @apply ps-5! text-gray-700! dark:text-gray-400!;
+}
+
+.apexcharts-text {
+  @apply fill-gray-700! dark:fill-gray-400!;
+}
+
+.apexcharts-tooltip.apexcharts-theme-light,
+.apexcharts-tooltip {
+  --apx-tt-border: var(--color-gray-200);
+  @apply gap-1 rounded-md! border-gray-200! bg-white! p-3 shadow-theme-sm! dark:border-gray-800! dark:bg-gray-900!;
+}
+
+.dark .apexcharts-tooltip {
+  --apx-tt-bg: var(--color-gray-900);
+  --apx-tt-arrow-bg: var(--color-gray-900);
+  --apx-tt-border: var(--color-gray-800);
+}
+
+.apexcharts-tooltip-arrow {
+  @apply border-gray-200! bg-white! dark:border-gray-800! dark:bg-gray-900!;
+}
+
+.apexcharts-tooltip-marker {
+  @apply me-1.5 size-1.5;
+}
+.apexcharts-tooltip-series-group {
+  @apply p-0!;
+}
+.apexcharts-tooltip-y-group {
+  @apply p-0!;
+}
+.apexcharts-tooltip-title {
+  @apply mb-0! border-b-0! bg-transparent! p-0! text-[10px]! leading-4! text-gray-800! dark:text-white/90!;
+}
+.apexcharts-tooltip-text {
+  @apply text-xs! text-gray-700! dark:text-white/90!;
+}
+.apexcharts-tooltip-text-y-value {
+  @apply font-medium!;
+}
+
+.apexcharts-gridline {
+  @apply stroke-gray-100! dark:stroke-gray-800!;
+}
+#chartDarkStyle .apexcharts-datalabels-group .apexcharts-text,
+.chartDarkStyle .apexcharts-datalabels-group .apexcharts-text {
+  @apply fill-gray-800! font-semibold! dark:fill-white/90!;
+}
+
+#chartDarkStyle .apexcharts-datalabels-group .apexcharts-datalabel-label,
+.chartDarkStyle .apexcharts-datalabels-group .apexcharts-datalabel-label {
+  @apply fill-gray-500! font-normal! dark:fill-gray-400!;
+}
+
+.swiper-button-prev svg,
+.swiper-button-next svg {
+  @apply h-auto! w-auto! fill-none! rtl:rotate-180;
+}
+
+.carouselTwo .swiper-button-next:after,
+.carouselTwo .swiper-button-prev:after,
+.carouselFour .swiper-button-next:after,
+.carouselFour .swiper-button-prev:after {
+  @apply hidden;
+}
+
+.carouselTwo .swiper-button-next.swiper-button-disabled,
+.carouselTwo .swiper-button-prev.swiper-button-disabled,
+.carouselFour .swiper-button-next.swiper-button-disabled,
+.carouselFour .swiper-button-prev.swiper-button-disabled {
+  @apply bg-white/60 opacity-100!;
+}
+
+.carouselTwo .swiper-button-next,
+.carouselTwo .swiper-button-prev,
+.carouselFour .swiper-button-next,
+.carouselFour .swiper-button-prev {
+  @apply h-10 w-10 rounded-full border-[0.5px] border-white/10 bg-white/90 text-gray-700! shadow-slider-navigation backdrop-blur-[10px];
+}
+
+.carouselTwo .swiper-button-prev,
+.carouselFour .swiper-button-prev {
+  @apply inset-s-3! inset-e-auto! sm:inset-s-4!;
+}
+
+.carouselTwo .swiper-button-next,
+.carouselFour .swiper-button-next {
+  @apply inset-s-auto! inset-e-3! sm:inset-e-4!;
+}
+
+.carouselThree .swiper-pagination,
+.carouselFour .swiper-pagination {
+  @apply bottom-3! left-1/2! inline-flex w-auto! -translate-x-1/2 items-center gap-1.5 rounded-md border-[0.5px] border-white/10 bg-white/60 px-2 py-1.5 shadow-slider-navigation backdrop-blur-[10px] sm:bottom-5!;
+}
+
+.carouselThree .swiper-pagination-bullet,
+.carouselFour .swiper-pagination-bullet {
+  @apply m-0! h-2.5 w-2.5 bg-white opacity-100 shadow-theme-xs duration-200 ease-in-out;
+}
+
+.carouselThree .swiper-pagination-bullet-active,
+.carouselFour .swiper-pagination-bullet-active {
+  @apply w-6.5 rounded-md;
+}
+
+.taskCheckbox:checked ~ .box span {
+  @apply bg-brand-500 opacity-100;
+}
+
+.taskCheckbox:checked ~ p {
+  @apply text-gray-400 line-through;
+}
+
+.taskCheckbox:checked ~ .box {
+  @apply border-brand-500 bg-brand-500 dark:border-brand-500;
+}
+
+.task {
+  @apply cursor-grabbing rounded-md opacity-80 shadow-theme-sm transition-all duration-200;
+}
+
+.simplebar-scrollbar:before {
+  @apply rounded-full! bg-gray-200! opacity-100! dark:bg-gray-700!;
+}
+
+.simplebar-scrollbar.simplebar-visible:before {
+  @apply opacity-100;
+}
+
+.simplebar-track.simplebar-vertical {
+  @apply rtl:right-auto! rtl:left-0!;
+}
+
+.flatpickr-wrapper {
+  @apply w-full;
+}
+
+.flatpickr-calendar {
+  @apply mt-2 rounded-md! border! border-gray-200! bg-white! p-5! text-gray-500! shadow-none! 2xsm:w-auto! dark:border-white/5! dark:bg-gray-950! dark:text-gray-400! dark:shadow-theme-xl!;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg {
+  @apply stroke-brand-500;
+}
+
+.flatpickr-calendar.arrowTop:before,
+.flatpickr-calendar.arrowTop:after {
+  @apply hidden;
+}
+
+.flatpickr-current-month {
+  @apply p-0!;
+}
+
+.flatpickr-current-month .cur-month,
+.flatpickr-current-month input.cur-year {
+  @apply h-auto! pt-0! text-lg! font-medium! text-gray-800! dark:text-white/90!;
+}
+
+.flatpickr-prev-month,
+.flatpickr-next-month {
+  @apply p-0!;
+}
+
+.flatpickr-weekdays {
+  @apply mt-6 mb-4 h-auto bg-transparent!;
+}
+
+.flatpickr-weekday {
+  @apply bg-transparent! text-sm! font-medium! text-gray-500! dark:text-gray-400!;
+}
+
+.flatpickr-day {
+  @apply flex! items-center! text-sm! font-medium! text-gray-800! dark:text-white/90! dark:hover:border-gray-300! dark:hover:bg-gray-900!;
+}
+
+.flatpickr-day.nextMonthDay,
+.flatpickr-day.prevMonthDay {
+  @apply text-gray-400!;
+}
+
+.flatpickr-months > .flatpickr-month {
+  background: none !important;
+}
+
+.flatpickr-month .flatpickr-current-month .flatpickr-monthDropdown-months {
+  background: none !important;
+  appearance: none;
+  background-image: none !important;
+  font-weight: 500;
+}
+
+.flatpickr-month
+  .flatpickr-current-month
+  .flatpickr-monthDropdown-months:focus {
+  outline: none !important;
+  border: 0 !important;
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  @apply top-7! bg-transparent! dark:fill-white! dark:text-white!;
+}
+
+.flatpickr-months .flatpickr-prev-month.flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month.flatpickr-prev-month {
+  @apply inset-s-7! inset-e-auto!;
+}
+
+.flatpickr-months .flatpickr-prev-month.flatpickr-next-month,
+.flatpickr-months .flatpickr-next-month.flatpickr-next-month {
+  @apply inset-s-auto! inset-e-7!;
+}
+
+.flatpickr-days {
+  @apply border-0!;
+}
+
+span.flatpickr-weekday,
+.flatpickr-months .flatpickr-month {
+  @apply bg-none! dark:fill-white! dark:text-white!;
+}
+
+.flatpickr-rContainer {
+  @apply dark:bg-gray-950;
+}
+
+.flatpickr-innerContainer {
+  @apply border-b-0!;
+}
+
+.flatpickr-day.inRange {
+  box-shadow:
+    -5px 0 0 #f9fafb,
+    5px 0 0 #f9fafb !important;
+  @apply dark:shadow-datepicker!;
+}
+
+.flatpickr-day.inRange,
+.flatpickr-day.prevMonthDay.inRange,
+.flatpickr-day.nextMonthDay.inRange,
+.flatpickr-day.today.inRange,
+.flatpickr-day.prevMonthDay.today.inRange,
+.flatpickr-day.nextMonthDay.today.inRange,
+.flatpickr-day:hover,
+.flatpickr-day.prevMonthDay:hover,
+.flatpickr-day.nextMonthDay:hover,
+.flatpickr-day:focus,
+.flatpickr-day.prevMonthDay:focus,
+.flatpickr-day.nextMonthDay:focus {
+  @apply border-gray-50! bg-gray-50! dark:border-0! dark:border-white/5! dark:bg-white/5!;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.selected,
+.flatpickr-day.endRange {
+  @apply text-white! dark:text-white!;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected.inRange,
+.flatpickr-day.startRange.inRange,
+.flatpickr-day.endRange.inRange,
+.flatpickr-day.selected:focus,
+.flatpickr-day.startRange:focus,
+.flatpickr-day.endRange:focus,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover,
+.flatpickr-day.selected.prevMonthDay,
+.flatpickr-day.startRange.prevMonthDay,
+.flatpickr-day.endRange.prevMonthDay,
+.flatpickr-day.selected.nextMonthDay,
+.flatpickr-day.startRange.nextMonthDay,
+.flatpickr-day.endRange.nextMonthDay {
+  background: var(--color-brand-500);
+  @apply border-brand-500! bg-brand-500! hover:border-brand-500! hover:bg-brand-500!;
+}
+
+.flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
+.flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
+.flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
+  box-shadow: -10px 0 0 var(--color-brand-500);
+}
+
+[dir="rtl"]
+  .flatpickr-day.selected.startRange
+  + .endRange:not(:nth-child(7n + 1)),
+[dir="rtl"]
+  .flatpickr-day.startRange.startRange
+  + .endRange:not(:nth-child(7n + 1)),
+[dir="rtl"]
+  .flatpickr-day.endRange.startRange
+  + .endRange:not(:nth-child(7n + 1)) {
+  box-shadow: 10px 0 0 var(--color-brand-500);
+}
+
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg {
+  @apply rtl:rotate-180;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg,
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+  @apply fill-none!;
+}
+
+.flatpickr-calendar.static {
+  @apply inset-s-auto inset-e-0;
+}
+
+@media (max-width: 525px) {
+  .flatpickr-calendar.static {
+    @apply inset-s-auto! inset-e-0! ms-0! -me-7.5!;
+  }
+}
+
+/* Code Editor */
+code[class*="language-"],
+pre[class*="language-"] {
+  text-shadow: none;
+  overflow: hidden !important;
+  font-size: 14px;
+  margin: 0;
+  padding: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  text-align: justify;
+  @apply text-gray-700 dark:text-gray-400;
+}
+
+[data-theme="light"] .language-html {
+  background-color: #ffffff !important;
+}
+[data-theme="dark"] .language-html {
+  background-color: #171f2e !important;
+}
+.token {
+  text-shadow: none;
+  font-size: 14px;
+}
+.token.doctype-tag,
+.token.name {
+  color: var(--color-brand-cyan-600);
+}
+.token.tag {
+  color: var(--color-brand-cyan-700);
+}
+.token.selector {
+  color: var(--color-brand-cyan-700);
+}
+.token.property {
+  color: var(--color-brand-cyan-500);
+}
+.token.language-css {
+  color: var(--color-brand-purple-600);
+}
+.token.attr-name {
+  color: #98a2b3;
+}
+.token.attr-value {
+  color: var(--color-brand-magenta-600);
+}
+.token.punctuation {
+  @apply text-gray-700 dark:text-gray-400;
+}
+
+.line-numbers .line-numbers-rows {
+  @apply border-e-0!;
+}
+pre[class*="language-"].line-numbers {
+  @apply ps-[2.8em]!;
+}
+
+/* Sidebar Three */
+@utility docs-menu-item {
+  @apply block px-3 py-1.5 text-start text-sm font-medium;
+}
+
+@utility docs-menu-item-active {
+  @apply font-semibold text-brand-500 dark:text-brand-200;
+}
+
+@utility docs-menu-item-inactive {
+  @apply text-gray-700 dark:text-gray-300;
+}
+
+@utility docs-nav-section {
+  @apply mb-5 space-y-1 border-b border-gray-200 pb-5 last:mb-0 last:border-b-0 last:pb-0 dark:border-gray-800;
+}
+
+@utility docs-nav-group-label {
+  @apply px-3 pb-1 text-xs font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400;
+}
+
+@utility docs-nav-group-list {
+  @apply menu-submenu mt-1.5 ms-3 gap-0.5 ps-3;
+}
+
+@utility docs-border-item {
+  @apply ms-[-1.5px] block border-s ps-4 text-sm font-normal transition-colors duration-200;
+}
+
+@utility docs-border-item-active {
+  @apply border-brand-500 text-brand-500;
+}
+
+@utility docs-border-item-inactive {
+  @apply border-transparent text-gray-500 hover:border-gray-800 hover:text-gray-800 dark:text-gray-400 dark:hover:border-gray-400 dark:hover:text-gray-200;
+}
+
+/* Sidebar Six */
+@utility nav-icon-item {
+  @apply flex size-10 items-center justify-center rounded-full;
+}
+
+@utility nav-icon-item-active {
+  @apply border border-gray-200 bg-white text-brand-500 dark:border-gray-800 dark:bg-gray-900 dark:text-brand-200;
+}
+
+@utility nav-icon-item-inactive {
+  @apply border border-transparent text-gray-500 hover:border-gray-200 hover:bg-white hover:text-brand-500 dark:text-gray-400 dark:hover:border-gray-800 dark:hover:bg-gray-900 dark:hover:text-brand-200;
+}
+
+.api-token-chart .apexcharts-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* AI Overview — API requests point labels (override global .apexcharts-text fill) */
+.ai-overview-api-chart .apexcharts-datalabel,
+.ai-overview-api-chart .apexcharts-datalabels .apexcharts-text,
+.ai-overview-api-chart .apexcharts-datalabels text,
+.ai-overview-api-chart .apexcharts-datalabels tspan {
+  fill: #ffffff !important;
+  color: #ffffff;
+}
+
+.ai-overview-api-chart .apexcharts-datalabels rect {
+  fill: var(--color-brand-500) !important;
+}
+
+.dark .ai-overview-api-chart .apexcharts-datalabels rect {
+  fill: var(--color-brand-500) !important;
+}
+
+.ai-overview-token-chart .apexcharts-tooltip,
+.ai-overview-endpoint-chart .apexcharts-tooltip {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+
+/* Labeled donut — Apex pie external labels (token usage distribution) */
+.apex-labeled-donut-chart {
+  max-width: 480px;
+}
+
+.apex-labeled-donut-chart .apexcharts-svg,
+.apex-labeled-donut-chart .apexcharts-inner {
+  overflow: visible;
+  max-width: 100%;
+}
+
+.apex-labeled-donut-chart .apexcharts-datalabels-group:not(.apexcharts-datalabels-group-label) .apexcharts-pie-label,
+.apex-labeled-donut-chart .apexcharts-datalabel-label {
+  @apply fill-gray-800! font-medium dark:fill-gray-200!;
+}
+
+.apex-labeled-donut-chart .apexcharts-datalabels rect {
+  display: none !important;
+}
+
+.apex-labeled-donut-chart .apexcharts-pie-label-connector {
+  stroke-linecap: round;
+  fill: none !important;
+}
+
+.apex-labeled-donut-chart .apexcharts-tooltip {
+  @apply gap-1 rounded-md! border-gray-200! bg-white! p-2 shadow-theme-sm! dark:border-gray-800! dark:bg-gray-900!;
+}
+
+.apex-labeled-donut-chart .apexcharts-tooltip-title {
+  @apply hidden!;
+}
+
+.apex-labeled-donut-chart .apexcharts-tooltip-text-y-label {
+  @apply font-medium text-gray-800 dark:text-white/90;
+}
+
+.apex-labeled-donut-chart .apexcharts-tooltip-text-y-value {
+  @apply text-gray-600 dark:text-gray-400;
+}
+
+/* FullCalendar Style Overrides */
+:root {
+  --fc-classic-border: var(--color-gray-200);
+}
+
+.dark {
+  --fc-classic-border: var(--color-gray-800);
+}
+
+.custom-calendar .fc-scroller {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.custom-calendar .fc-classic-yth {
+  @apply gap-0!;
+}
+
+.dark .event-fc-color .fc-event-title,
+.dark .fc-event-title {
+  @apply text-white!;
+}
+
+/* Update year view to show bookmark trigger */
+.custom-calendar.fc-multimonth [role="gridcell"] > .fc-g2,
+.custom-calendar .fc-multimonth [role="gridcell"] > .fc-g2,
+.custom-calendar.fc-multimonth [role="gridcell"] > .fc-GV,
+.custom-calendar .fc-multimonth [role="gridcell"] > .fc-GV,
+.custom-calendar.fc-multimonth [role="gridcell"] > div:nth-child(2),
+.custom-calendar .fc-multimonth [role="gridcell"] > div:nth-child(2) {
+  max-height: 0 !important;
+  min-height: 0 !important;
+  flex-grow: 0 !important;
+  flex-basis: 0 !important;
+}
+
+/* Ensure FullCalendar offscreen measurement probe stays offscreen across all FullCalendar versions */
+.custom-calendar div[aria-hidden="true"]:has(svg),
+.custom-calendar div[aria-hidden="true"][class*="start-"],
+.custom-calendar [aria-hidden="true"].fc-Gh,
+.custom-calendar [aria-hidden="true"].fc-R2,
+.custom-calendar .fc-oV,
+.custom-calendar .fc-rZ,
+.custom-calendar .fc-rU,
+.custom-calendar .fc-aP,
+.fc-oV,
+.fc-rZ,
+.fc-rU,
+.fc-aP {
+  position: absolute !important;
+  left: -10000px !important;
+  inset-inline-start: -10000px !important;
+  top: -10000px !important;
+  z-index: -9999 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+@media (max-width: 639px) {
+  .custom-calendar:has(.fc-multimonth) .fc-toolbar,
+  .custom-calendar.fc-multimonth .fc-toolbar {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  /* Month Title sticks below the dashboard AppHeader (56px) */
+  .custom-calendar:has(.fc-multimonth) [role="grid"] [id*="month-"],
+  .custom-calendar .fc-multimonth [role="grid"] [id*="month-"],
+  .custom-calendar.fc-multimonth [role="grid"] [id*="month-"],
+  .custom-calendar [role="grid"].fc-multimonth [id*="month-"] {
+    position: sticky !important;
+    top: 56px !important;
+    z-index: 10 !important;
+    margin-bottom: 0 !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    @apply bg-white! dark:bg-gray-900!;
+  }
+
+  /* Day Header (SUN MON TUE...) sticks directly below the Month Title */
+  .custom-calendar:has(.fc-multimonth)
+    [role="grid"]
+    [role="row"]:has([role="columnheader"]),
+  .custom-calendar:has(.fc-multimonth)
+    [role="grid"]
+    .fc-multimonth-day-header-row,
+  .custom-calendar:has(.fc-multimonth) [role="grid"] .fc-daygrid-header,
+  .custom-calendar
+    .fc-multimonth
+    [role="grid"]
+    [role="row"]:has([role="columnheader"]),
+  .custom-calendar .fc-multimonth [role="grid"] .fc-multimonth-day-header-row,
+  .custom-calendar .fc-multimonth [role="grid"] .fc-daygrid-header,
+  .custom-calendar.fc-multimonth
+    [role="grid"]
+    [role="row"]:has([role="columnheader"]),
+  .custom-calendar.fc-multimonth [role="grid"] .fc-multimonth-day-header-row,
+  .custom-calendar.fc-multimonth [role="grid"] .fc-daygrid-header,
+  .custom-calendar
+    [role="grid"].fc-multimonth
+    [role="row"]:has([role="columnheader"]),
+  .custom-calendar [role="grid"].fc-multimonth .fc-multimonth-day-header-row,
+  .custom-calendar [role="grid"].fc-multimonth .fc-daygrid-header {
+    position: sticky !important;
+    top: 92px !important;
+    z-index: 9 !important;
+    @apply bg-gray-50! dark:bg-gray-900!;
+  }
+
+  /* Reset FullCalendar margin math to avoid whitespace gaps */
+  .custom-calendar:has(.fc-multimonth) [role="grid"] > div,
+  .custom-calendar .fc-multimonth [role="grid"] > div,
+  .custom-calendar.fc-multimonth [role="grid"] > div,
+  .custom-calendar [role="grid"].fc-multimonth > div,
+  .custom-calendar:has(.fc-multimonth) [role="grid"] > div > div,
+  .custom-calendar .fc-multimonth [role="grid"] > div > div,
+  .custom-calendar.fc-multimonth [role="grid"] > div > div,
+  .custom-calendar [role="grid"].fc-multimonth > div > div {
+    @apply my-0!;
+  }
+
+  /* Remove inner month border and border radius on small devices */
+  .custom-calendar:has(.fc-multimonth) [role="grid"] > div:last-child,
+  .custom-calendar .fc-multimonth [role="grid"] > div:last-child,
+  .custom-calendar.fc-multimonth [role="grid"] > div:last-child,
+  .custom-calendar [role="grid"].fc-multimonth > div:last-child {
+    @apply rounded-none! border-0!;
+  }
+  .custom-calendar:has(.fc-multimonth) [role="grid"] [role="columnheader"],
+  .custom-calendar .fc-multimonth [role="grid"] [role="columnheader"],
+  .custom-calendar.fc-multimonth [role="grid"] [role="columnheader"],
+  .custom-calendar [role="grid"].fc-multimonth [role="columnheader"] {
+    @apply rounded-none!;
+  }
+}
+
+@media (max-width: 640px) {
+  .custom-calendar .fc-timegrid {
+    min-width: 580px;
+  }
+}

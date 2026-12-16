@@ -1,0 +1,300 @@
+{
+  "aiModels": {
+    "capabilities": {
+      "chat": "Chat",
+      "text-generation": "Text generation",
+      "image-generation": "Image generation",
+      "vision": "Vision",
+      "embeddings": "Embeddings"
+    },
+    "availability": {
+      "ready": "Published",
+      "readyToUse": "Ready to use",
+      "restricted": "Restricted",
+      "temporarilyUnavailable": "Temporarily unavailable",
+      "noSharedInference": "No shared API"
+    },
+    "catalog": {
+      "breadcrumbLabel": "AI model catalog",
+      "title": "Explore AI Models",
+      "subtitle": "Discover, test and deploy AI models for your applications.",
+      "openPlayground": "Open playground",
+      "crumbs": {
+        "home": "Home",
+        "aiModels": "AI Models"
+      },
+      "toolbar": {
+        "search": "Search models",
+        "provider": "Provider",
+        "allProviders": "All providers",
+        "availability": "Availability",
+        "availabilityOptions": {
+          "all": "All availability",
+          "shared": "Shared API available",
+          "dedicated": "Dedicated supported",
+          "unavailable": "Temporarily unavailable",
+          "restricted": "Restricted"
+        },
+        "categories": {
+          "all": "All models",
+          "chat": "Chat",
+          "text-generation": "Text generation",
+          "image-generation": "Image generation",
+          "vision": "Vision",
+          "embeddings": "Embeddings"
+        },
+        "clearFilters": "Clear filters",
+        "gridView": "Grid view",
+        "listView": "List view"
+      },
+      "card": {
+        "inputs": "Inputs",
+        "outputs": "Outputs",
+        "pricing": "Pricing",
+        "viewDetails": "View details",
+        "tryModel": "Try model",
+        "deployModel": "Deploy model"
+      },
+      "pricing": {
+        "unavailable": "Unavailable",
+        "tokenRate": "{currency} {in} in / {out} out per 1M tokens",
+        "perImage": "{currency} {amount} per image",
+        "illustrativeUnavailable": "Illustrative pricing — see details",
+        "illustrativeTag": "Illustrative demo pricing"
+      },
+      "table": {
+        "model": "Model",
+        "provider": "Provider",
+        "capabilities": "Capabilities",
+        "availability": "Availability",
+        "actions": "Actions",
+        "view": "View",
+        "try": "Try"
+      },
+      "empty": {
+        "title": "No models match your filters",
+        "description": "Try adjusting search, provider, category, or availability filters.",
+        "clearFilters": "Clear all filters"
+      }
+    },
+    "details": {
+      "breadcrumbLabel": "Model details",
+      "notFoundTitle": "Model not found",
+      "notFoundBody": "This model ID is not in the Phase 1 mock catalog.",
+      "backToCatalog": "Back to models",
+      "tryModel": "Try model",
+      "deployModel": "Deploy model",
+      "versionUnknown": "Version not specified",
+      "notSpecified": "Not specified",
+      "crumbs": {
+        "home": "Home",
+        "catalog": "Model catalog"
+      },
+      "tabs": {
+        "overview": "Overview",
+        "specifications": "Specifications",
+        "pricing": "Pricing & availability",
+        "documentation": "Documentation",
+        "api": "API access"
+      },
+      "overview": {
+        "about": "About this model",
+        "useCases": "Supported use cases",
+        "provider": "Provider",
+        "version": "Version",
+        "type": "Model type",
+        "inputs": "Input modalities",
+        "outputs": "Output modalities"
+      },
+      "specifications": {
+        "architecture": "Architecture / family",
+        "parameterCount": "Parameter count",
+        "contextWindow": "Context window",
+        "maxOutputTokens": "Maximum output tokens",
+        "inputTypes": "Supported input types",
+        "outputTypes": "Supported output types",
+        "inferenceCapabilities": "Inference capabilities",
+        "revision": "Model revision",
+        "license": "License",
+        "notSpecified": "Not specified"
+      },
+      "pricing": {
+        "sharedInference": "Shared inference",
+        "dedicatedDeployment": "Dedicated deployment",
+        "sharedAvailability": "Shared API availability",
+        "sharedAvailable": "Available (demo)",
+        "sharedUnavailable": "Not available",
+        "inputTokenPrice": "Input tokens",
+        "outputTokenPrice": "Output tokens",
+        "embeddingPrice": "Embeddings",
+        "imagePrice": "Image generation",
+        "dedicatedSupported": "Dedicated deployment",
+        "regions": "Available regions",
+        "pricingMethod": "Pricing method",
+        "yes": "Supported",
+        "no": "Not supported",
+        "notSpecified": "Not specified",
+        "illustrativeNotice": "All prices are illustrative demo values, not production tariffs.",
+        "deploymentNote": "Deployment wizard arrives in Phase 2. Eligible models can be selected from this page."
+      },
+      "documentation": {
+        "title": "Documentation",
+        "examplePrompts": "Example prompts",
+        "parameters": "Request parameters",
+        "providerLink": "Provider documentation"
+      }
+    },
+    "playground": {
+      "breadcrumbLabel": "AI playground",
+      "title": "AI Playground",
+      "subtitle": "Evaluate model behavior with simulated responses.",
+      "simulatedBanner": "All playground output is simulated. No external inference APIs are called.",
+      "unavailableTitle": "Model unavailable",
+      "unavailableBody": "Select a model with shared inference enabled.",
+      "crumbs": {
+        "home": "Home",
+        "catalog": "Model catalog",
+        "playground": "Playground"
+      },
+      "selector": {
+        "search": "Search eligible models",
+        "placeholder": "Select model",
+        "modality": "Interface: {modality}"
+      },
+      "sidebar": {
+        "modelInfo": "Selected model",
+        "stats": "Response statistics",
+        "mobileSettings": "Model parameters"
+      },
+      "stats": {
+        "empty": "Run a prompt to see sample usage metrics.",
+        "model": "Model",
+        "inputTokens": "Input tokens",
+        "outputTokens": "Output tokens",
+        "totalTokens": "Total tokens",
+        "responseTime": "Response time",
+        "estimatedCost": "Estimated cost",
+        "simulatedNotice": "Sample / simulated metrics — not measured production data."
+      },
+      "settings": {
+        "title": "Advanced settings",
+        "systemInstructions": "System instructions",
+        "systemPlaceholder": "Optional behavior guidance",
+        "temperature": "Temperature",
+        "temperatureHelp": "Higher values increase randomness.",
+        "maxTokens": "Max output tokens",
+        "maxTokensHelp": "Upper bound on generated tokens.",
+        "topP": "Top P",
+        "topPHelp": "Nucleus sampling threshold.",
+        "negativePrompt": "Negative prompt",
+        "imageSize": "Image size",
+        "imageCount": "Number of images",
+        "imageCountHelp": "Mock batch size for preview.",
+        "seed": "Seed",
+        "seedPlaceholder": "Optional integer",
+        "reset": "Reset to defaults"
+      },
+      "chat": {
+        "emptyState": "Start a conversation or pick an example prompt.",
+        "inputPlaceholder": "Enter your message…",
+        "send": "Send",
+        "stop": "Stop",
+        "clear": "Clear conversation",
+        "copy": "Copy response",
+        "loading": "Generating simulated response…",
+        "error": "Simulated inference failed. Retry or adjust your prompt.",
+        "emptyPrompt": "Enter a message before sending.",
+        "exampleOne": "Summarize GPU autoscaling in two sentences.",
+        "exampleTwo": "Draft a polite outage notification."
+      },
+      "image": {
+        "promptPlaceholder": "Describe the image you want to generate…",
+        "generate": "Generate (simulated)",
+        "loading": "Simulating…",
+        "emptyPrompt": "Enter a prompt first.",
+        "mockLabel": "Simulated output — not a live generated image.",
+        "mockAlt": "Placeholder illustration for demo image generation"
+      },
+      "embedding": {
+        "placeholder": "Paste text to embed…",
+        "dimensions": "Vector dimensions (catalog): {count}",
+        "generate": "Generate embedding",
+        "loading": "Simulating…",
+        "previewNotice": "Truncated vector preview — full dimensions in JSON.",
+        "copyJson": "Copy JSON"
+      },
+      "vision": {
+        "upload": "Upload image",
+        "invalidType": "Use PNG, JPEG, or WebP.",
+        "fileTooLarge": "File must be under 2 MB.",
+        "missingInput": "Upload an image and enter a prompt.",
+        "selectedFile": "Selected: {name}",
+        "promptPlaceholder": "Ask a question about the image…",
+        "analyze": "Analyze (simulated)",
+        "loading": "Simulating…"
+      }
+    },
+    "apiAccess": {
+      "title": "Shared model API access",
+      "subtitle": "Preview integration patterns for Phase 1. Credentials are placeholders.",
+      "modelName": "Model name",
+      "modelId": "Model ID",
+      "endpoint": "Example endpoint",
+      "authMethod": "Authentication",
+      "bearerPlaceholder": "Bearer YOUR_API_KEY",
+      "requestType": "Request type",
+      "requestTypes": {
+        "chat-completions": "Chat completions",
+        "images": "Image generations",
+        "embeddings": "Embeddings",
+        "vision": "Vision completions"
+      },
+      "previewNotice": "Examples use api.example.com and YOUR_API_KEY only.",
+      "apiKeysLink": "API key management (Phase 2)",
+      "languages": {
+        "curl": "cURL",
+        "javascript": "JavaScript",
+        "python": "Python"
+      },
+      "exampleResponse": "Example response",
+      "copyCode": "Copy code",
+      "copied": "Copied"
+    },
+    "deploy": {
+      "title": "Deploy model",
+      "description": "Dedicated deployment is not available in Phase 1.",
+      "descriptionWithModel": "Dedicated deployment for {name} arrives in Phase 2.",
+      "body": "Your model selection is preserved for the deployment wizard. This dialog is an informative placeholder.",
+      "close": "Close",
+      "startDeployment": "Start deployment",
+      "disabledHint": "Available in Phase 2",
+      "learnMore": "Learn about deployments"
+    },
+    "phase2": {
+      "breadcrumbLabel": "AI models",
+      "crumbs": {
+        "home": "Home",
+        "aiModels": "AI Models"
+      },
+      "cardTitle": "Coming in Phase 2",
+      "cardDescription": "This area is reserved for the next release.",
+      "actionDisabled": "Not available in Phase 1",
+      "backToCatalog": "Back to catalog",
+      "deploymentsTitle": "My deployments",
+      "deploymentsSubtitle": "Track dedicated model deployments.",
+      "deploymentsBody": "The deployment list, provisioning status, and scaling controls will ship in Phase 2.",
+      "endpointsTitle": "API endpoints",
+      "endpointsSubtitle": "Managed inference endpoints for your deployments.",
+      "endpointsBody": "Endpoint URLs, routing, and health monitoring are Phase 2 scope.",
+      "apiKeysTitle": "API keys",
+      "apiKeysSubtitle": "Create and rotate credentials for shared and dedicated inference.",
+      "apiKeysBody": "Credential management and scopes are not implemented in Phase 1.",
+      "usageTitle": "Usage & analytics",
+      "usageSubtitle": "Token consumption and request metrics.",
+      "usageBody": "Usage dashboards will connect to mock billing in Phase 2.",
+      "budgetsTitle": "Budgets & limits",
+      "budgetsSubtitle": "Token budgets and spend guardrails.",
+      "budgetsBody": "Budget policies align with admin Token Factory in a future phase."
+    }
+  }
+}

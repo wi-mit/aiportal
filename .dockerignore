@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.github
+.vscode
+*.md
+.env
+.env.*
+deploy
+scripts
+AGENTS.md

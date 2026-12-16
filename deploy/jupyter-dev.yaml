@@ -1,0 +1,143 @@
+# JupyterLab demo on k8s-dev (namespace `ap`).
+# Public: https://jupyter-nhai.defitech.net/lab
+# Also: https://jupyter-dev.workinfinity.com/lab
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: jupyter-demo-work
+  namespace: ap
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jupyter
+  namespace: ap
+  labels:
+    app: jupyter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jupyter
+  template:
+    metadata:
+      labels:
+        app: jupyter
+    spec:
+      securityContext:
+        fsGroup: 100
+      containers:
+        - name: jupyter
+          image: quay.io/jupyter/base-notebook:python-3.12.8
+          imagePullPolicy: IfNotPresent
+          args:
+            - start-notebook.sh
+            - --ServerApp.ip=0.0.0.0
+            - --ServerApp.root_dir=/home/jovyan/work
+            - --ServerApp.allow_remote_access=True
+            - --ServerApp.trust_xheaders=True
+            - --ServerApp.allow_origin=*
+          env:
+            - name: JUPYTER_PORT
+              value: "8888"
+            - name: JUPYTER_ENABLE_LAB
+              value: "yes"
+            - name: JUPYTER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: jupyter-demo
+                  key: JUPYTER_TOKEN
+            - name: CHOWN_HOME
+              value: "yes"
+            - name: CHOWN_HOME_OPTS
+              value: "-R"
+          ports:
+            - containerPort: 8888
+              name: http
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+          readinessProbe:
+            tcpSocket:
+              port: 8888
+            initialDelaySeconds: 12
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8888
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          volumeMounts:
+            - name: work
+              mountPath: /home/jovyan/work
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: jupyter-demo-work
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jupyter
+  namespace: ap
+spec:
+  selector:
+    app: jupyter
+  ports:
+    - port: 8888
+      targetPort: 8888
+      name: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jupyter
+  namespace: ap
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-http-version: "1.1"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: jupyter.dev.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jupyter
+                port:
+                  number: 8888
+    - host: jupyter-dev.workinfinity.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jupyter
+                port:
+                  number: 8888
+    - host: jupyter-nhai.defitech.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jupyter
+                port:
+                  number: 8888

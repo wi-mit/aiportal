@@ -1,0 +1,134 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-999999);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-brand-950);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 220ms ease-out;
+}
+
+.overlayDismissing {
+  opacity: 0;
+}
+
+.stage {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  flex-shrink: 0;
+  container-type: size;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Anchored inside the recorded 290px left sidebar (center = 145 / 1920 = 7.552%) below FAQ */
+.ctaAnchor {
+  position: absolute;
+  inset-inline-start: 7.552%;
+  bottom: 6.5cqh;
+  transform: translateX(-50%);
+  z-index: 2;
+  max-width: 13.5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:global(html[dir="rtl"]) .ctaAnchor {
+  transform: translateX(50%);
+}
+
+.rippleWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  border-radius: var(--radius-lg);
+}
+
+.rippleRing {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-brand-purple-500);
+  pointer-events: none;
+  will-change: inset, opacity, border-radius;
+  animation: screensaver-purple-ripple 2s ease-out infinite;
+}
+
+.rippleRingDelayed {
+  animation-delay: 1s;
+}
+
+.ctaButton {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  height: clamp(2.25rem, 2.55cqw, 3rem);
+  padding-inline: clamp(0.85rem, 1.25cqw, 1.5rem);
+  font-size: clamp(0.75rem, 0.82cqw, 0.95rem);
+  box-shadow: var(--shadow-theme-lg);
+}
+
+@keyframes screensaver-purple-ripple {
+  0% {
+    inset: 0;
+    border-radius: var(--radius-lg);
+    opacity: 0.95;
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--color-brand-purple-500) 45%, transparent);
+  }
+  45% {
+    opacity: 0.65;
+    box-shadow: 0 0 10px 2px
+      color-mix(in srgb, var(--color-brand-purple-500) 35%, transparent);
+  }
+  100% {
+    inset: -16px;
+    border-radius: calc(var(--radius-lg) + 6px);
+    opacity: 0;
+    box-shadow: 0 0 14px 4px
+      color-mix(in srgb, var(--color-brand-purple-500) 0%, transparent);
+  }
+}
+
+@media (max-width: 1023px), (max-height: 540px) {
+  .ctaAnchor {
+    position: fixed;
+    inset-inline-start: 50%;
+    bottom: max(2rem, env(safe-area-inset-bottom, 1.25rem));
+    max-width: calc(100vw - 2.5rem);
+  }
+
+  .ctaButton {
+    height: 2.75rem;
+    padding-inline: 1.375rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-height: 540px) {
+  .ctaAnchor {
+    bottom: max(1rem, env(safe-area-inset-bottom, 0.75rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    transition: none;
+  }
+}

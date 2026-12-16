@@ -1,0 +1,16 @@
+import { IconProps } from ".";
+
+export function StopIcon(props: IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={20}
+      height={20}
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      {...props}
+    >
+      <rect x="4.5" y="4.5" width="11" height="11" rx="2" />
+    </svg>
+  );
+}

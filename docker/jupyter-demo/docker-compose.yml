@@ -1,0 +1,22 @@
+services:
+  jupyter:
+    image: quay.io/jupyter/base-notebook:python-3.12.8
+    container_name: tn-hypercloud-jupyter-demo
+    ports:
+      - "127.0.0.1:8888:8888"
+    environment:
+      JUPYTER_ENABLE_LAB: "yes"
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:?Set JUPYTER_TOKEN in docker/jupyter-demo/.env}
+      CHOWN_HOME: "yes"
+      CHOWN_HOME_OPTS: "-R"
+    command: start-notebook.sh --ServerApp.root_dir=/home/jovyan/work
+    volumes:
+      - jupyter-demo-work:/home/jovyan/work
+    mem_limit: 2g
+    cpus: 2
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  jupyter-demo-work:
