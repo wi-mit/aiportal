@@ -1,4 +1,4 @@
-# AP TailAdmin (Next.js) → standalone Node on :3000
+# AI Portal (Next.js) → standalone Node on :3000
 FROM node:22-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./

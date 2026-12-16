@@ -1,14 +1,14 @@
-# Build on pull requests and pushes. Does not deploy.
+# Build on pull requests and pushes. Does not deploy (see deploy-prod-server2.yml).
 name: CI
 
 on:
   push:
-    branches: [main, development]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 concurrency:
-  group: ap-ci-${{ github.ref }}
+  group: aiportal-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

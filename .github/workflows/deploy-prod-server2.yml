@@ -1,0 +1,64 @@
+# Prod: https://aiportal.defitech.net (k8s-prod)
+name: Deploy Prod (server2)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "scripts/**.mjs"
+  workflow_dispatch:
+
+concurrency:
+  group: aiportal-prod-server2
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install SSH key
+        env:
+          K8S_PROD_SSH_KEY: ${{ secrets.K8S_PROD_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "${K8S_PROD_SSH_KEY:-}" || { echo "Missing K8S_PROD_SSH_KEY" >&2; exit 1; }
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$K8S_PROD_SSH_KEY" > "$HOME/.ssh/server2_wiadmin"
+          chmod 600 "$HOME/.ssh/server2_wiadmin"
+          ssh-keyscan -T 10 -p 2224 -H 69.10.55.226 >> "$HOME/.ssh/known_hosts" 2>/dev/null || true
+
+      - name: Deploy
+        env:
+          APP_ACCESS_PIN: ${{ secrets.APP_ACCESS_PIN }}
+          APP_ACCESS_SECRET: ${{ secrets.APP_ACCESS_SECRET }}
+          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          RAFAY_BASE_URL: ${{ secrets.RAFAY_BASE_URL }}
+          RAFAY_PROJECT_ID: ${{ secrets.RAFAY_PROJECT_ID }}
+          RAFAY_API_KEY: ${{ secrets.RAFAY_API_KEY }}
+        run: |
+          set -euo pipefail
+          chmod +x ./scripts/deploy-prod.sh ./deploy/remote-deploy-prod.sh
+          export SSH_KEY="$HOME/.ssh/server2_wiadmin"
+          export APP_ACCESS_PIN APP_ACCESS_SECRET
+          export AI_BASE_URL AI_MODEL AI_API_KEY
+          export RAFAY_BASE_URL RAFAY_PROJECT_ID RAFAY_API_KEY
+          ./scripts/deploy-prod.sh
+
+      - name: Summary
+        if: success()
+        run: |
+          {
+            echo "## aiportal **prod** deployed"
+            echo
+            echo "- Namespace: \`aiportal-prod\`"
+            echo "- Image: \`aiportal:prod\`"
+            echo "- URL: https://aiportal.defitech.net/"
+          } >> "$GITHUB_STEP_SUMMARY"
