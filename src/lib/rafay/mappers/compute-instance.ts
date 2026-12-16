@@ -64,7 +64,7 @@ export function mapRafayClusterToComputeInstance(
     updatedAt,
     lifecycleStatus,
     form: {
-      instanceName: cluster.name,
+      instanceName: cluster.name.replace(/dutech/gi, "defitech"),
       compartmentId: resolvedProjectName,
       availabilityDomain: "AD-1",
       faultDomain: "FD-1",

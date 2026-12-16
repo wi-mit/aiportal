@@ -39,7 +39,7 @@ import SettingsTabPanel, {
 const INITIAL_BASIC = {
   description: "DeFiTech",
   domain: "National HyperAI",
-  adminHost: "admin.duae.hyperai.ai",
+  adminHost: "admin.defitech.hyperai.ai",
 };
 
 type BasicValues = typeof INITIAL_BASIC;

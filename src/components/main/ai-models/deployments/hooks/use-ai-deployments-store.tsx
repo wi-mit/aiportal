@@ -84,7 +84,7 @@ function maskKey(secret: string) {
 
 function buildDemoInferUrl(hostSlug: string) {
   const suffix = Math.random().toString(36).slice(2, 6);
-  return `https://${hostSlug}-${suffix}.apps.du.dev.hyperai-edge.net`;
+  return `https://${hostSlug}-${suffix}.apps.defitech.dev.hyperai-edge.net`;
 }
 
 const PROVISIONING_STAGE_COMPLETE = DEPLOYMENT_PROVISIONING_STAGES.length;

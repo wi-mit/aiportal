@@ -18,15 +18,15 @@ export {
   BRAND_KIT_WHITE,
 } from "./brand-kit";
 
-/** Kit navy at `brand-500` / primary UI. */
+/** DeFiTech blue at `brand-500` / primary UI. */
 export const BRAND_PRIMARY = BRAND_KIT_NAVY;
-export const BRAND_NAV_BAR = BRAND_KIT_NAVY;
+export const BRAND_NAV_BAR = "#131B26";
 /** `@theme` brand-400 */
-export const BRAND_PRIMARY_LIGHT = "#3a5f9a";
-export const BRAND_PRIMARY_MUTED = "#a3b5d4";
-export const BRAND_PRIMARY_300 = "#6d87b5";
+export const BRAND_PRIMARY_LIGHT = "#38A2ED";
+export const BRAND_PRIMARY_MUTED = "#A3D4F9";
+export const BRAND_PRIMARY_300 = "#69B9F4";
 /** `@theme` brand-950 */
-export const BRAND_950 = "#000712";
+export const BRAND_950 = "#0D131C";
 
 export const BRAND_MAGENTA = BRAND_KIT_MAGENTA;
 export const BRAND_CYAN = BRAND_KIT_CYAN;
@@ -56,13 +56,13 @@ export const CHART_GRID_CANVAS_DARK = "#344054";
 export const CHART_CROSSHAIR_LIGHT = "#d0d5dd";
 export const CHART_CROSSHAIR_DARK = "#475467";
 
-/** `@theme` brand-700 / cyan-700 / magenta-700 — dark stacked charts. */
+/** Dark stacked charts: slate → primary blue → ice blue. */
 export const BRAND_CHART_STACK_DARK_BASE = BRAND_NAV_BAR;
-export const BRAND_CHART_STACK_DARK_MID = "#00657c";
-export const BRAND_CHART_STACK_DARK_TOP = "#861778";
+export const BRAND_CHART_STACK_DARK_MID = "#1C8FE3";
+export const BRAND_CHART_STACK_DARK_TOP = "#7CDAFF";
 
 /**
- * Three-segment brand stack (bottom → top): navy → cyan → magenta.
+ * Three-segment brand stack (bottom → top): primary → sky → deep blue.
  * GPU health, AI cost analytics, and other 100% stacked bars.
  */
 export const CHART_BRAND_STACK_LIGHT = [

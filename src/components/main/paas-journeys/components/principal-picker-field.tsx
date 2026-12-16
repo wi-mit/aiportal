@@ -18,7 +18,7 @@ import type { AccessPrincipal, PrincipalKind } from "../lib/principal-picker-typ
 const KINDS: PrincipalKind[] = ["user", "group", "role", "attribute"];
 
 export const MOCK_PRINCIPALS: AccessPrincipal[] = [
-  { kind: "user", id: "user-demo-1", label: "du OSD Dubai" },
+  { kind: "user", id: "user-demo-1", label: "DeFiTech DSO Dubai" },
   { kind: "group", id: "grp-ai-ops", label: "AI Operations" },
   { kind: "group", id: "grp-data-science", label: "Data Science" },
   { kind: "role", id: "role-compartment-admin", label: "Compartment Admin" },
