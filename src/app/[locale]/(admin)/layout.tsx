@@ -1,6 +1,11 @@
 "use client";
 
+import { ensurePortalDemoStorageVersion } from "@/lib/portal-demo-storage-reset";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+
+if (typeof window !== "undefined") {
+  ensurePortalDemoStorageVersion();
+}
 import AppHeader from "@/layout/app-layout/header";
 import AppShellFooter from "@/layout/app-layout/shell-footer";
 import AppSidebar from "@/layout/app-layout/sidebar";

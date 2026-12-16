@@ -81,7 +81,7 @@ function buildResourcesForVcn(
         id: slDefaultId,
         vcnId: vcn.id,
         name: `${vcn.name}-default-deny`,
-        displayName: "Default Deny (NHAI)",
+        displayName: "Default Deny (AiPortal)",
         isDefault: true,
         rules: [],
         createdAt: created,

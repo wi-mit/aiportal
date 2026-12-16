@@ -1,3 +1,5 @@
+import { ensurePortalDemoStorageVersion } from "@/lib/portal-demo-storage-reset";
+
 export const FILE_SYSTEM_STORAGE_KEYS = {
   fileSystems: "storage:file-systems",
   exports: "storage:file-system-exports",
@@ -10,6 +12,7 @@ export function readJsonStorage<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") {
     return fallback;
   }
+  ensurePortalDemoStorageVersion();
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) {

@@ -67,7 +67,7 @@ export function buildDefaultVcnCreateValues(compartmentId: string): VcnCreateFor
     displayName: "AI Training Network",
     name: "vcn-prod-01",
     compartmentId,
-    regionId: "du-dso-dubai",
+    regionId: "aiportal-dso-dubai",
     ipv4CidrBlocks: ["10.50.0.0/16"],
     dnsHostnamesEnabled: true,
     dnsLabel: "aitraining",

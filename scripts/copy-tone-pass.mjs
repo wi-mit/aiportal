@@ -12,7 +12,7 @@ const locales = ["en", "ar", "es", "de"];
 /** Order matters: longer / specific patterns first. */
 const REPLACEMENTS = [
   ["this environment environment", "your compartment"],
-  ["in this environment portal", "for National HyperAI"],
+  ["in this environment portal", "for AiPortal"],
   ["in this environment.", "in the portal."],
   ["in this environment\"", "in the portal\""],
   ["in this environment,", "in the portal,"],

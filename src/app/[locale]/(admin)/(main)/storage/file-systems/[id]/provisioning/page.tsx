@@ -2,7 +2,7 @@ import FileSystemProvisioning from "@/components/main/storage/file-systems/provi
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "File System Provisioning | Tech National Hypercloud",
+  title: "File System Provisioning | AiPortal",
 };
 
 export default async function Page({

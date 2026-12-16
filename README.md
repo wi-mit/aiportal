@@ -239,18 +239,18 @@ A major update focused on Next.js 16 implementation and comprehensive redesign.
 
 CI/CD (**Actions → Deploy Dev (server2)**) uses branch-based tracks on k8s-dev (namespace `ap`):
 
-| Git branch | Image | Kubernetes deployment | Public NHAI URL |
+| Git branch | Image | Kubernetes deployment | Public AiPortal URL |
 |------------|-------|------------------------|-----------------|
-| `main` | `ap:main` | `ap` | https://nhai.defitech.net/ |
-| `development` | `ap:dev` | `ap-dev` | https://nhai-dev.defitech.net/ |
+| `main` | `ap:main` | `ap` | https://aiportal.defitech.net/ |
+| `development` | `ap:dev` | `ap-dev` | https://aiportal-dev.defitech.net/ |
 
 Pushes to `development` also refresh the shared JupyterLab demo (`jupyter` in the same namespace). The Jupyter token stays in secret `jupyter-demo` and is never printed.
 
 Local deploy:
 
 ```bash
-AP_DEPLOY_TRACK=development ./scripts/deploy-dev.sh   # nhai-dev
-AP_DEPLOY_TRACK=main ./scripts/deploy-dev.sh          # nhai main
+AP_DEPLOY_TRACK=development ./scripts/deploy-dev.sh   # aiportal-dev
+AP_DEPLOY_TRACK=main ./scripts/deploy-dev.sh          # aiportal main
 ```
 
 Required GitHub Actions secret on [workinfinity/ap](https://github.com/workinfinity/ap): `K8S_DEV_SSH_KEY` (same `wiadmin` private key as the other apps, SSH port **2223**).
@@ -263,7 +263,7 @@ Get-Content $env:USERPROFILE\.ssh\server2_wiadmin -Raw | Set-Clipboard
 
 Local deploy: `bash scripts/deploy-dev.sh` (or `.\scripts\deploy-dev.ps1` on Windows).
 
-Live URLs: https://nhai.defitech.net/ (main) · https://nhai-dev.defitech.net/ (development) · https://ap-dev.workinfinity.com/ · https://jupyter-nhai.defitech.net/lab
+Live URLs: https://aiportal.defitech.net/ (main) · https://aiportal-dev.defitech.net/ (development) · https://ap-dev.workinfinity.com/ · https://jupyter-ap.defitech.net/lab
 
 ## License
 

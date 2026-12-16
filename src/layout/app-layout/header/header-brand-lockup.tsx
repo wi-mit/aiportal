@@ -1,6 +1,6 @@
 "use client";
 
-import DuTechHorizontalLockup from "@/components/common/du-tech-horizontal-lockup";
+import AiportalHorizontalLockup from "@/components/common/aiportal-horizontal-lockup";
 import { useTranslations } from "next-intl";
 
 interface HeaderBrandLockupProps {
@@ -17,7 +17,7 @@ export default function HeaderBrandLockup({ priority = false }: HeaderBrandLocku
   return (
     <span className="inline-flex flex-nowrap items-center">
       <span className="brand-lockup-exclusion inline-flex shrink-0 items-center">
-        <DuTechHorizontalLockup priority={priority} tone="onBrand" alt="" />
+        <AiportalHorizontalLockup priority={priority} tone="onBrand" alt="" />
       </span>
       <span className="inline-flex items-center gap-[var(--brand-lockup-clear-space)]">
         <span

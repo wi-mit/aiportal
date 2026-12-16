@@ -109,7 +109,7 @@ export default function FileSystemInfoStep({
           <p className="font-medium">{t("encryption")}</p>
           <p className="text-muted-foreground-xs">{t("encryptionNote")}</p>
           <div className="grid gap-3 sm:grid-cols-2">
-            {[["du", t("duManaged")], ["customer", t("customerManaged")]].map(([key, title]) => (
+            {[["aiportal", t("aiportalManaged")], ["customer", t("customerManaged")]].map(([key, title]) => (
               <div
                 key={key}
                 className={cn(

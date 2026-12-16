@@ -1004,7 +1004,7 @@ html[dir="rtl"] .progress-indicator-spectrum {
   @apply pb-[calc(var(--wizard-action-dock-height)+1rem)] [overflow-anchor:none] xl:pb-0;
 }
 
-@utility brand-du-logo {
+@utility brand-aiportal-logo {
   height: var(--brand-mark-height);
   min-height: var(--brand-mark-height);
   width: auto;

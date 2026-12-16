@@ -10,7 +10,7 @@ export type WdfValidationError = "empty" | "tabs";
 /** Read-only header of the WDF. Changing it means editing the original file in the repository. */
 export function buildWdfLocked(workload: ManagedAiWorkload): string {
   return [
-    "apiVersion: wdf.hyperai.nhai/v1",
+    "apiVersion: wdf.hyperai.aiportal/v1",
     "kind: WorkloadDefinition",
     "metadata:",
     `  name: ${workload.templateKey}`,

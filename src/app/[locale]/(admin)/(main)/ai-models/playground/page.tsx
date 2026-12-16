@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "AI Playground | Tech National Hypercloud",
+  title: "AI Playground | AiPortal",
   description: "Evaluate published AI models with inference preview.",
 };
 

@@ -32,7 +32,7 @@ export default function FileSystemReviewStep({ onEdit }: { onEdit: FileSystemRev
       >
         <KeyValueRow label={t("fileSystemName")} value={v.name} />
         <KeyValueRow label={t("compartment")} value={getCompartmentLabel(v.compartmentId)} />
-        <KeyValueRow label={t("storageSource")} value={t("nhaiStorage")} />
+        <KeyValueRow label={t("storageSource")} value={t("aiportalStorage")} />
         <KeyValueRow label={t("encryption")} value={t("platformEncryptionPolicy")} />
         <KeyValueRow
           label={t("resourceLocks")}

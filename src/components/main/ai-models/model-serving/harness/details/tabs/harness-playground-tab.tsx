@@ -4,7 +4,7 @@ import { appOutlineButtonClass } from "@/components/common/app-button-classes";
 import SectionCard from "@/components/common/section-card";
 import PlaygroundConnectPanel from "@/components/main/ai-models/shared/demo-api-key/playground-connect-panel";
 import { HARNESS_CATALOG } from "@/components/main/paas-journeys/mock/harness-catalog";
-import { NHAI_DEMO_MODELS } from "@/components/main/paas-journeys/mock/nhai-models";
+import { AIPORTAL_DEMO_MODELS } from "@/components/main/paas-journeys/mock/aiportal-models";
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -53,8 +53,8 @@ export default function HarnessPlaygroundTab({
   const harnessMeta = HARNESS_CATALOG.find((h) => h.id === record.harnessId);
   const harnessLabel = harnessMeta ? tTypes(harnessMeta.nameKey) : record.harnessId;
   const primaryModel =
-    NHAI_DEMO_MODELS.find((m) => m.id === record.modelIds[0]) ??
-    NHAI_DEMO_MODELS[0]!;
+    AIPORTAL_DEMO_MODELS.find((m) => m.id === record.modelIds[0]) ??
+    AIPORTAL_DEMO_MODELS[0]!;
 
   const settings = useMemo(
     () => defaultPlaygroundSettings(primaryModel),
@@ -62,7 +62,7 @@ export default function HarnessPlaygroundTab({
   );
 
   const modelNames = record.modelIds
-    .map((id) => NHAI_DEMO_MODELS.find((m) => m.id === id)?.name ?? id)
+    .map((id) => AIPORTAL_DEMO_MODELS.find((m) => m.id === id)?.name ?? id)
     .join(", ");
 
   const blockedMessage =

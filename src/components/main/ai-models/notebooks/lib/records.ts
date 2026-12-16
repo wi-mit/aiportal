@@ -52,7 +52,7 @@ export function resolveProjectContext(projectId: string) {
       workspaceName: "unknown-ws",
       organizationId: MOCK_ORGANIZATION.id,
       workspaceId: "ws-unknown",
-      regionId: "du-dso-dubai",
+      regionId: "aiportal-dso-dubai",
       status: "active" as const,
       labels: {},
       annotations: {},

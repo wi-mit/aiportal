@@ -11,7 +11,7 @@ import { cn } from "@/utils";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-const PRIMARY_REGION_ID = "du-dso-dubai";
+const PRIMARY_REGION_ID = "aiportal-dso-dubai";
 
 export default function HeaderRegionSelector() {
   const t = useTranslations("header");

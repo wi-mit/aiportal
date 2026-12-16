@@ -8,7 +8,7 @@ import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 export const metadata: Metadata = {
-  title: "Profile | Tech National Hypercloud",
+  title: "Profile | AiPortal",
   description:
     "Manage your personal information, security settings, and preferences.",
 };

@@ -5,7 +5,7 @@ export const DEMO_ORGANIZATION_DISPLAY_NAME = "Customer LLC";
 
 export const DEMO_COMPARTMENT_ID = "proj-gitex-production";
 export const DEMO_COMPARTMENT_DISPLAY = "GITEX Production";
-export const DEMO_REGION_ID = "du-dso-dubai";
+export const DEMO_REGION_ID = "aiportal-dso-dubai";
 export const DEMO_REGION_LABEL = "DeFiTech DSO Dubai";
 
 export const DEMO_VCN_ID = "production-vpc";

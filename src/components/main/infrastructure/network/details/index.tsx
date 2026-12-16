@@ -19,7 +19,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import VcnOverviewTab, { type VcnDetailsTab } from "./vcn-overview-tab";
 import { useNetworkStore } from "../hooks/use-network-store";
-import { isPublicSubnetOptionEnabled } from "../lib/nhai-network-policy";
+import { isPublicSubnetOptionEnabled } from "../lib/aiportal-network-policy";
 import VcnDetailsTabActions from "./vcn-details-tab-actions";
 import VcnEmptyState from "../shared/vcn-empty-state";
 import VcnStatusBadge from "../shared/vcn-status-badge";
@@ -41,7 +41,7 @@ export default function VcnDetailsPage({ vcnId }: { vcnId: string }) {
   } = useNetworkStore();
 
   const vcn = getVcn(vcnId);
-  const regionId = vcn?.regionIds[0] ?? "du-dso-dubai";
+  const regionId = vcn?.regionIds[0] ?? "aiportal-dso-dubai";
   const subnets = vcn ? listSubnetsForVcn(vcn.id, regionId) : [];
   const dhcp = vcn ? getDhcpForVcn(vcn.id) : undefined;
   const gateways = vcn ? listGatewaysForVcn(vcn.id) : [];

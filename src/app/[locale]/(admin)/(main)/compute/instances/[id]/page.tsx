@@ -2,7 +2,7 @@ import ComputeInstanceDetails from "@/components/main/compute/details";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Compute Instance | Tech National Hypercloud",
+  title: "Compute Instance | AiPortal",
 };
 
 export default async function Page({

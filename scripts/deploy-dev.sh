@@ -133,31 +133,31 @@ check() {
   return 1
 }
 if [[ "$AP_DEPLOY_TRACK" == "main" ]]; then
-  check nhai.defitech.net /en
-  code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 https://nhai.defitech.net/ || true)
-  [[ "$code" == "200" || "$code" == "307" ]] || { echo "public nhai.defitech.net failed: $code" >&2; exit 1; }
-  echo "https://nhai.defitech.net/ -> $code"
+  check aiportal.defitech.net /en
+  code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 https://aiportal.defitech.net/ || true)
+  [[ "$code" == "200" || "$code" == "307" ]] || { echo "public aiportal.defitech.net failed: $code" >&2; exit 1; }
+  echo "https://aiportal.defitech.net/ -> $code"
 else
-  check nhai-dev.defitech.net /en
+  check aiportal-dev.defitech.net /en
   check ap-dev.workinfinity.com /en
-  check jupyter-nhai.defitech.net /lab
+  check jupyter-ap.defitech.net /lab
   health=$(curl -sS -m 15 -H "Host: ap-dev.workinfinity.com" \
     "http://127.0.0.1:${NP}/api/notebooks/jupyter-demo/health")
   echo "jupyter health: $health"
   # APP_ACCESS_PIN gates /api/* (src/proxy.ts): unauthenticated probes get pin_required (401).
   # That still proves the app is up, so accept it; anything else must be "ready".
   python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d.get("status")=="ready" or d.get("error")=="pin_required", d' "$health"
-  code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 https://nhai-dev.defitech.net/ || true)
-  [[ "$code" == "200" || "$code" == "307" ]] || { echo "public nhai-dev.defitech.net failed: $code" >&2; exit 1; }
-  echo "https://nhai-dev.defitech.net/ -> $code"
+  code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 https://aiportal-dev.defitech.net/ || true)
+  [[ "$code" == "200" || "$code" == "307" ]] || { echo "public aiportal-dev.defitech.net failed: $code" >&2; exit 1; }
+  echo "https://aiportal-dev.defitech.net/ -> $code"
 fi
 REMOTE
 
 echo
 if [[ "$TRACK" == "main" ]]; then
-  echo "NHAI main: https://nhai.defitech.net/"
+  echo "AiPortal main: https://aiportal.defitech.net/"
 else
-  echo "NHAI dev:  https://nhai-dev.defitech.net/"
+  echo "AiPortal dev:  https://aiportal-dev.defitech.net/"
   echo "AP dev:    https://ap-dev.workinfinity.com/"
 fi
 echo DEPLOY_OK

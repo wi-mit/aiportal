@@ -15,7 +15,7 @@ export const PROJECT_OPTIONS = [
 ];
 
 export const DEFAULT_BASE_URL = "http://hyperfabric-controller.example.com:8080";
-export const DEFAULT_CONSOLE_URL = "https://ops.defitech.hyperai.ai";
+export const DEFAULT_CONSOLE_URL = "https://ops.aiportal.defitech.net";
 
 export const DEFAULT_SERVER_PORT_JSON = `[
   {

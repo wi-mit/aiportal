@@ -1,4 +1,5 @@
 import { MOCK_ORGANIZATION } from "@/components/main/infrastructure/gpu-instances/mock/catalog";
+import { AIPORTAL_PLATFORM_ENCRYPTION_LABEL } from "./migrate-file-system-persistence";
 import type {
   FileSystemCreateFormValues,
 } from "./schema";
@@ -75,10 +76,10 @@ export function buildFileSystemBundle(
     name: form.name,
     organizationId: MOCK_ORGANIZATION.id,
     compartmentId: form.compartmentId,
-    sourceProvider: "nhai",
+    sourceProvider: "aiportal",
     regionId,
     lifecycleStatus: "PROVISIONING",
-    encryptionPolicyLabel: "Platform Policy: DeFiTech-managed encryption",
+    encryptionPolicyLabel: AIPORTAL_PLATFORM_ENCRYPTION_LABEL,
     snapshotPolicyEnabled: form.snapshotPolicyEnabled,
     snapshotPolicyId: form.snapshotPolicyEnabled ? form.snapshotPolicyId : undefined,
     resourceLock: form.resourceLock,

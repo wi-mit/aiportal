@@ -2,7 +2,7 @@
 
 import { appCompactOutlineButtonClass } from "@/components/common/app-button-classes";
 import { HARNESS_CATALOG, type HarnessId } from "@/components/main/paas-journeys/mock/harness-catalog";
-import { NHAI_DEMO_MODELS } from "@/components/main/paas-journeys/mock/nhai-models";
+import { AIPORTAL_DEMO_MODELS } from "@/components/main/paas-journeys/mock/aiportal-models";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PlusIcon } from "@/icons";
@@ -71,7 +71,7 @@ export default function HarnessModelRows({ harnessId, rows, onChange }: HarnessM
               <span className="min-w-0">
                 <span className="block text-xs text-muted-foreground-xs">{fixed.kind}</span>
                 <span className="block truncate text-sm font-medium text-gray-900 dark:text-white/90">
-                  {NHAI_DEMO_MODELS.find((m) => m.id === fixed.id)?.name ?? fixed.id}
+                  {AIPORTAL_DEMO_MODELS.find((m) => m.id === fixed.id)?.name ?? fixed.id}
                 </span>
               </span>
               <Badge variant="light" color="success" size="sm">

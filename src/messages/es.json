@@ -1073,9 +1073,9 @@
     }
   },
   "header": {
-    "productName": "DeFiTech National HyperAI",
-    "brandWordmark": "National HyperAI",
-    "brandWordmarkShort": "HyperAI",
+    "productName": "DeFiTech AiPortal",
+    "brandWordmark": "AiPortal",
+    "brandWordmarkShort": "AiPortal",
     "searchPlaceholder": "Search resources, services, documentation, and marketplace",
     "searchPlaceholderShort": "Search resources and services",
     "search": {
@@ -1142,7 +1142,7 @@
   },
   "shell": {
     "footer": {
-      "brandLine": "DeFiTech National HyperAI",
+      "brandLine": "DeFiTech AiPortal",
       "copyright": "Copyright 2025 EITC. All rights reserved. Powered by Oracle"
     }
   },
@@ -1542,7 +1542,7 @@
     "faq": {
       "breadcrumbLabel": "Breadcrumb",
       "title": "FAQ",
-      "subtitle": "Common questions about GPU as a Service, Model as a Service, Managed AI, and Account billing on National HyperAI.",
+      "subtitle": "Common questions about GPU as a Service, Model as a Service, Managed AI, and Account billing on AiPortal.",
       "crumb": "FAQ",
       "listTitle": "Preguntas frecuentes",
       "listHint": "Open Support if you still need help from GITEX helpdesk.",
@@ -1637,7 +1637,7 @@
     "searchPlaceholder": "Buscar guías",
     "empty": "Ninguna guía coincide con esta búsqueda.",
     "updated": "Actualizado {date}",
-    "subtitle": "Guides for National HyperAI services in the portal menu: GPU as a Service, Model as a Service, Managed AI, and Account billing.",
+    "subtitle": "Guides for AiPortal services in the portal menu: GPU as a Service, Model as a Service, Managed AI, and Account billing.",
     "groups": {
       "gettingStarted": "Getting started",
       "gpuAsService": "GPU as a Service",
@@ -1653,7 +1653,7 @@
         "sections": {
           "s1": {
             "heading": "Organization and region",
-            "body": "National HyperAI resources belong to your organization and compartment in the DeFiTech DSO Dubai region. GPU instances, notebooks, file systems, and billing views are scoped to the compartment you select."
+            "body": "AiPortal resources belong to your organization and compartment in the DeFiTech DSO Dubai region. GPU instances, notebooks, file systems, and billing views are scoped to the compartment you select."
           },
           "s2": {
             "heading": "Services in the menu",
@@ -1819,7 +1819,7 @@
       },
       "entraId": {
         "title": "Sign in with Entra ID",
-        "summary": "Corporate sign-in for National HyperAI.",
+        "summary": "Corporate sign-in for AiPortal.",
         "updated": "8 Nov 2026",
         "sections": {
           "s1": {
@@ -4180,7 +4180,7 @@
       "virtualNetworkTitle": "Virtual cloud network",
       "virtualNetworkDescription": "Attach the endpoint to an existing VCN and subnet in your compartment.",
       "fqdn": "FQDN",
-      "fqdnPlaceholder": "service.example.nhai.local",
+      "fqdnPlaceholder": "service.example.aiportal.local",
       "port": "Port",
       "vcn": "Virtual cloud network",
       "vcnPlaceholder": "Select VCN",
@@ -8694,7 +8694,7 @@
           "deployment": "Selected deployment",
           "endpoint": "Endpoint",
           "apiKey": "API key",
-          "apiKeyPlaceholder": "Paste gitex_nhai_…",
+          "apiKeyPlaceholder": "Paste gitex_aiportal_…",
           "validate": "Validate key",
           "viewApiAccess": "View API Access",
           "accepted": "Key accepted. Playground testing is available.",
@@ -10100,7 +10100,7 @@
         "dhcpResolverReadOnly": "The resolver is fixed during early access. Custom Resolver is unavailable.",
         "searchDomainType": "DNS search domain type",
         "customSearchDomain": "Custom search domain",
-        "customSearchDomainPlaceholder": "example.nhai.local",
+        "customSearchDomainPlaceholder": "example.aiportal.local",
         "searchDomain": {
           "subnet": "Subnet",
           "vcn": "VCN",
@@ -10265,7 +10265,7 @@
         "typeRouting": "Routing Gateway",
         "typeNat": "NAT Gateway",
         "natCidr": "NAT pool {cidr}",
-        "readOnlyNote": "Routing and NAT gateways are provisioned automatically. NHAI uses a simplified gateway model (no dynamic routing gateways)."
+        "readOnlyNote": "Routing and NAT gateways are provisioned automatically. AiPortal uses a simplified gateway model (no dynamic routing gateways)."
       },
       "routeTables": {
         "empty": "No route tables in this VCN.",
@@ -10307,7 +10307,7 @@
         "cidrPlaceholder": "10.50.1.0/24",
         "cidrHint": "Must be a subset of a VCN CIDR block.",
         "securityList": "Security list",
-        "defaultDenyHint": "NHAI is default deny — without rules, instances have no network access.",
+        "defaultDenyHint": "AiPortal is default deny — without rules, instances have no network access.",
         "routeTable": "Route table",
         "dnsResolution": "DNS resolution",
         "dnsResolutionHint": "Use VCN DNS hostnames in this subnet.",
@@ -10327,7 +10327,7 @@
       "securityEdit": {
         "createTitle": "Create security resource",
         "editTitle": "Edit security resource",
-        "subtitle": "Empty rules mean default deny for NHAI.",
+        "subtitle": "Empty rules mean default deny for AiPortal.",
         "displayName": "Name",
         "technicalName": "Technical name",
         "rules": "Rules",
@@ -10454,7 +10454,7 @@
       "allCompartments": "All Compartments",
       "source": "Source",
       "allSources": "All Sources",
-      "nhai": "NHAI Storage",
+      "aiportal": "AiPortal Storage",
       "nationalHypercloud": "National Hypercloud",
       "status": "Status",
       "allStatuses": "All Statuses",
@@ -10577,11 +10577,11 @@
       "compartment": "Compartment",
       "encryption": "Encryption",
       "encryptionNote": "Encryption settings are managed by the platform during early access.",
-      "duManaged": "Encrypt using DeFiTech-managed keys",
+      "aiportalManaged": "Encrypt using AiPortal-managed keys",
       "customerManaged": "Encrypt using customer-managed keys",
       "encryptionCardHint": "Keys are managed according to platform policy.",
       "encryptionEarlyAccess": "Encryption configuration is managed by the platform and cannot be changed during early access.",
-      "platformEncryptionPolicy": "Platform Policy: DeFiTech-managed encryption",
+      "platformEncryptionPolicy": "Platform Policy: AiPortal-managed encryption",
       "snapshotPolicy": "Attach Snapshot Policy",
       "snapshotPolicyHint": "Optional snapshot policy attachment when catalog policies are available.",
       "selectSnapshotPolicy": "Select snapshot policy",
@@ -10616,7 +10616,7 @@
       "autoAssign": "Automatic assignment",
       "hostname": "Hostname",
       "storageSource": "Storage Source",
-      "nhaiStorage": "NHAI Storage",
+      "aiportalStorage": "AiPortal Storage",
       "reviewFileSystem": "File System",
       "reviewExport": "Export",
       "reviewMountTarget": "Mount Target",
@@ -10758,9 +10758,9 @@
     }
   },
   "accessPin": {
-    "pageTitle": "Verificación de acceso | National HyperAI",
+    "pageTitle": "Verificación de acceso | AiPortal",
     "title": "Introducir PIN de acceso",
-    "description": "Introduce tu PIN de acceso de 6 dígitos para continuar a National HyperAI.",
+    "description": "Introduce tu PIN de acceso de 6 dígitos para continuar a AiPortal.",
     "pinLabel": "PIN de acceso de 6 dígitos",
     "unlock": "Verificar y desbloquear",
     "unlocking": "Verificando PIN…",
@@ -10774,7 +10774,7 @@
   },
   "exhibitionScreensaver": {
     "getStarted": "Comenzar",
-    "ariaLabel": "Demostración interactiva de National HyperAI. Toca cualquier lugar o selecciona Comenzar para entrar al Portal de Clientes."
+    "ariaLabel": "Demostración interactiva de AiPortal. Toca cualquier lugar o selecciona Comenzar para entrar al Portal de Clientes."
   },
   "aiChat": {
     "typing": "Escribiendo…",

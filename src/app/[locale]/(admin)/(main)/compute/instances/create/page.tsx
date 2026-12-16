@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Create Compute Instance | Tech National Hypercloud",
+  title: "Create Compute Instance | AiPortal",
 };
 
 export default function Page() {

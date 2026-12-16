@@ -68,7 +68,7 @@ export function buildSeedState(): ManagedAiState {
               status: "succeeded",
               runId: "run-e492d7e9e323",
               lastActivity: activity,
-              url: "https://llm-auditor-service.managed.gitex.nhai.local/v1/interact",
+              url: "https://llm-auditor-service.managed.gitex.aiportal.local/v1/interact",
             },
             profiling: {
               status: "succeeded",

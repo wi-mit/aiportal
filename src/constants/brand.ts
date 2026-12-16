@@ -19,7 +19,7 @@ export const BRAND_FAVICON_PATH = "/images/logo/defitech-favicon.png";
 export const BRAND_MARK_WIDTH = 192;
 export const BRAND_MARK_HEIGHT = 192;
 
-export const BRAND_LOGO_ALT = "DeFiTech National HyperAI";
+export const BRAND_LOGO_ALT = "DeFiTech AiPortal";
 
 /** Intrinsic pixels of the horizontal DeFiTech logo. */
 export const BRAND_LOGO_WIDTH = 259;

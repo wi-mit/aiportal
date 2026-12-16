@@ -16,7 +16,7 @@ export function buildWorkloadPlaygroundModel(workload: ManagedAiWorkload): AiMod
     dedicatedDeploymentSupported: true,
     availabilityStatus: "ready",
     published: true,
-    availableRegions: ["du-dso-dubai"],
+    availableRegions: ["aiportal-dso-dubai"],
     mockDataDisclaimer:
       "Sample responses are generated in the portal for demonstration. They do not indicate live execution against your repository.",
     playgroundInterface: "chat",

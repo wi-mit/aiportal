@@ -4,7 +4,7 @@ import type { BillingState, BillingBudget, Invoice, UsageRecord } from "./types"
 import { buildGitexInvoiceNumber } from "../lib/invoice-number";
 import { RATE_CATALOG_SEED } from "./rates-seed";
 
-const REGION = "du-dso-dubai";
+const REGION = "aiportal-dso-dubai";
 const PROJECT = "proj-gitex-production";
 const ORG = MOCK_ORGANIZATION.id;
 export const DEFAULT_BILLING_ACCOUNT_ID = "bac-ae-104829";

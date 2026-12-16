@@ -17,7 +17,7 @@ export function buildExampleGpuFormValues(
   base: GpuInstanceFormSchema,
 ): GpuInstanceFormSchema {
   const instanceName = "gpu-training-01";
-  const regionId = "du-dso-dubai";
+  const regionId = "aiportal-dso-dubai";
   const gpuOfferingId = "nvidia-h200-141";
 
   let form: GpuInstanceFormSchema = {

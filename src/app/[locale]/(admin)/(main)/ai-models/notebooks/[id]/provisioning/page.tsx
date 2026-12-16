@@ -2,7 +2,7 @@ import NotebookProvisioningPage from "@/components/main/ai-models/notebooks/prov
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Notebook provisioning | Tech National Hypercloud",
+  title: "Notebook provisioning | AiPortal",
   description: "Preparing your Notebook workspace.",
 };
 

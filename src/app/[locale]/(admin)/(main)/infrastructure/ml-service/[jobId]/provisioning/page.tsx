@@ -2,7 +2,7 @@ import MlJobProvisioningPage from "@/components/main/infrastructure/ml-service/p
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "ML Job provisioning | Tech National Hypercloud",
+  title: "ML Job provisioning | AiPortal",
   description: "Preparing your ML training job.",
 };
 

@@ -11,7 +11,7 @@ export function buildInstancePickerRows(input: {
   fileSystems: FileSystemRecord[];
   exports: FileSystemExportRecord[];
   mountTargets: MountTargetRecord[];
-  sourceFilter?: "all" | "nhai" | "national_hypercloud";
+  sourceFilter?: "all" | "aiportal" | "national_hypercloud";
 }): FileSystemInstancePickerRow[] {
   const rows: FileSystemInstancePickerRow[] = [];
   for (const fs of input.fileSystems) {
@@ -68,7 +68,7 @@ export function resolveFileShareName(
   return fileSystems.find((f) => f.id === fileShareId)?.name ?? fileShareId;
 }
 
-export function useNfsPickerRows(sourceFilter: "all" | "nhai" | "national_hypercloud" = "all") {
+export function useNfsPickerRows(sourceFilter: "all" | "aiportal" | "national_hypercloud" = "all") {
   const { fileSystems, exports, mountTargets, hydrated } = useFileSystemStore();
   const rows = useMemo(
     () =>

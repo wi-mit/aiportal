@@ -39,7 +39,7 @@ interface Props {
   onAdd: (mount: NfsDraft) => void;
 }
 
-type SourceFilter = "all" | "nhai" | "national_hypercloud";
+type SourceFilter = "all" | "aiportal" | "national_hypercloud";
 
 export default function NfsShareDrawer({
   open,
@@ -103,7 +103,7 @@ export default function NfsShareDrawer({
         </SheetHeader>
         <div className="flex flex-1 flex-col gap-4 py-4">
           <div className="flex flex-wrap gap-2">
-            {(["all", "nhai", "national_hypercloud"] as const).map((f) => (
+            {(["all", "aiportal", "national_hypercloud"] as const).map((f) => (
               <button
                 key={f}
                 type="button"
@@ -120,8 +120,8 @@ export default function NfsShareDrawer({
               >
                 {f === "all"
                   ? tFs("allSources")
-                  : f === "nhai"
-                    ? tFs("nhai")
+                  : f === "aiportal"
+                    ? tFs("aiportal")
                     : tFs("nationalHypercloud")}
               </button>
             ))}

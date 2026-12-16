@@ -31,7 +31,7 @@ Manual checklist for the unified playground and demo API key flows.
 
 - Raw keys are **not** stored in `localStorage` (only SHA-256 hash + fingerprint).
 - Keys are **not** placed in URL query strings.
-- Prefix `demo_nhai_` required for validation.
+- Prefix `gitex_aiportal_` required for validation.
 - Regenerate replaces registration; revoke rejects validation.
 
 ## Out of scope (unchanged)

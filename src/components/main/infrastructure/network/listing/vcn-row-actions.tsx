@@ -11,7 +11,7 @@ import {
   canEditRouteTables,
   canEditSecurityLists,
   canEditSubnets,
-} from "../lib/nhai-network-policy";
+} from "../lib/aiportal-network-policy";
 import type { VcnRecord } from "../mock/types";
 import RouteTableSheet from "../details/route-table-sheet";
 import SecurityResourceSheet from "../details/security-resource-sheet";
@@ -30,7 +30,7 @@ export default function VcnRowActions({ row }: VcnRowActionsProps) {
     listGatewaysForVcn,
   } = useNetworkStore();
 
-  const regionId = row.regionIds[0] ?? "du-dso-dubai";
+  const regionId = row.regionIds[0] ?? "aiportal-dso-dubai";
   const securityLists = listSecurityListsForVcn(row.id);
   const routeTables = listRouteTablesForVcn(row.id);
   const gateways = listGatewaysForVcn(row.id);

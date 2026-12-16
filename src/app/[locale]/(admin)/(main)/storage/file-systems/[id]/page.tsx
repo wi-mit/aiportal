@@ -2,7 +2,7 @@ import FileSystemDetails from "@/components/main/storage/file-systems/details";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "File System Details | Tech National Hypercloud",
+  title: "File System Details | AiPortal",
 };
 
 export default async function Page({

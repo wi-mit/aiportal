@@ -41,7 +41,7 @@ export default function FileSystemsToolbar(props: FileSystemsToolbarProps) {
   const sourceItems = useMemo(
     () => [
       { value: "all", label: t("allSources") },
-      { value: "nhai", label: t("nhai") },
+      { value: "aiportal", label: t("aiportal") },
       { value: "national_hypercloud", label: t("nationalHypercloud") },
     ],
     [t],

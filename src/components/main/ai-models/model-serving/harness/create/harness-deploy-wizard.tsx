@@ -139,7 +139,7 @@ export default function HarnessDeployWizard() {
     seedProfileSessions("chat-internet"),
   );
   const [authMode, setAuthMode] = useState<HarnessAuthMode>("api-key");
-  const [fqdn, setFqdn] = useState("chat-harness-prod.nhai.local");
+  const [fqdn, setFqdn] = useState("chat-harness-prod.aiportal.local");
   const [port, setPort] = useState(443);
   const [securityGroupId, setSecurityGroupId] = useState("");
   const [vcnId, setVcnId] = useState(DEMO_VCN_ID);
@@ -204,8 +204,12 @@ export default function HarnessDeployWizard() {
     if (/^(chat|voice|ai)-harness-prod$/.test(name)) {
       const nextName = `${id.split("-")[0]}-harness-prod`;
       setName(nextName);
-      if (!fqdn.trim() || /\.nhai\.local$/i.test(fqdn)) {
-        setFqdn(`${nextName}.nhai.local`);
+      if (
+        !fqdn.trim() ||
+        /\.nhai\.local$/i.test(fqdn) ||
+        /\.aiportal\.local$/i.test(fqdn)
+      ) {
+        setFqdn(`${nextName}.aiportal.local`);
       }
     }
   }

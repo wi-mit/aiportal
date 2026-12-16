@@ -25,6 +25,7 @@ import {
 } from "../mock/seed";
 import { buildFileSystemBundle } from "../lib/build-records";
 import type { FileSystemCreateFormValues } from "../lib/schema";
+import { migrateFileSystemsList } from "../lib/migrate-file-system-persistence";
 import {
   FILE_SYSTEM_STORAGE_KEYS,
   readJsonStorage,
@@ -49,15 +50,21 @@ function loadPersisted(): Persisted {
     FILE_SYSTEM_STORAGE_KEYS.exports,
     SEED_EXPORTS,
   );
-  const fileSystems = readJsonStorage<FileSystemRecord[]>(
+  const storedFs = readJsonStorage<FileSystemRecord[]>(
     FILE_SYSTEM_STORAGE_KEYS.fileSystems,
     SEED_FILE_SYSTEMS,
-  ).map((row) => ({
+  );
+  const withProvisioning = storedFs.map((row) => ({
     ...row,
     provisioning: row.provisioning
       ? normalizeFileSystemProvisioning(row.provisioning)
       : undefined,
   }));
+  const { records: fileSystems, changed: migrationChanged } =
+    migrateFileSystemsList(withProvisioning);
+  if (migrationChanged && storedFs.length > 0) {
+    writeJsonStorage(FILE_SYSTEM_STORAGE_KEYS.fileSystems, fileSystems);
+  }
   return { fileSystems, exports, mountTargets };
 }
 
@@ -115,7 +122,11 @@ export function FileSystemsProvider({ children }: { children: ReactNode }) {
     setHydrated(true);
     const onStorage = () => refreshFromStorage();
     window.addEventListener("file-systems-storage", onStorage);
-    return () => window.removeEventListener("file-systems-storage", onStorage);
+    window.addEventListener("portal-demo-storage-reset", onStorage);
+    return () => {
+      window.removeEventListener("file-systems-storage", onStorage);
+      window.removeEventListener("portal-demo-storage-reset", onStorage);
+    };
   }, [refreshFromStorage]);
 
   const save = useCallback(
@@ -152,7 +163,7 @@ export function FileSystemsProvider({ children }: { children: ReactNode }) {
         form.mountTargetMode === "existing" && form.existingMountTargetId
           ? form.existingMountTargetId
           : id("mt");
-      const regionId = "du-dso-dubai";
+      const regionId = "aiportal-dso-dubai";
       const pace = options?.provisioningPace ?? "standard";
       const bundle = buildFileSystemBundle(
         fsId,

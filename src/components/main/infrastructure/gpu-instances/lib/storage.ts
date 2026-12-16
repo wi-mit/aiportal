@@ -1,9 +1,12 @@
+import { ensurePortalDemoStorageVersion } from "@/lib/portal-demo-storage-reset";
+
 const isBrowser = typeof window !== "undefined";
 
 export function readJsonStorage<T>(key: string, fallback: T): T {
   if (!isBrowser) {
     return fallback;
   }
+  ensurePortalDemoStorageVersion();
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) {

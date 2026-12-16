@@ -22,7 +22,7 @@ export default function FileSystemRowActions({
   const awaitingApproval = Boolean(row.pendingApproval);
   const isProvisioning = row.lifecycleStatus === "PROVISIONING";
   const canStop = isProvisioning && !awaitingApproval;
-  const canDelete = row.sourceProvider === "nhai" && !awaitingApproval;
+  const canDelete = row.sourceProvider === "aiportal" && !awaitingApproval;
 
   return (
     <TableRowActionsMenu>
@@ -45,7 +45,7 @@ export default function FileSystemRowActions({
         </>
       ) : null}
 
-      {row.sourceProvider === "nhai" ? (
+      {row.sourceProvider === "aiportal" ? (
         <>
           <DropdownMenuSeparator />
           <DropdownMenuItem

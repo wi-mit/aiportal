@@ -7,7 +7,7 @@ import {
   canEditRouteTables,
   canEditSecurityLists,
   canEditSubnets,
-} from "../lib/nhai-network-policy";
+} from "../lib/aiportal-network-policy";
 import type {
   GatewayRecord,
   RouteTableRecord,

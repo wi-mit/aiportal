@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { appBrandOutlineButtonClass } from "@/components/common/app-button-classes";
-import { canEditNetworkSecurityGroups, canEditRouteTables, canEditSecurityLists } from "../lib/nhai-network-policy";
+import { canEditNetworkSecurityGroups, canEditRouteTables, canEditSecurityLists } from "../lib/aiportal-network-policy";
 import SecurityResourceSheet from "./security-resource-sheet";
 import RouteTableSheet from "./route-table-sheet";
 import { useTranslations } from "next-intl";
@@ -24,7 +24,7 @@ import type {
   RouteTableRecord,
   SecurityListRecord,
 } from "../mock/types";
-import { isCustomDnsResolverEnabled } from "../lib/nhai-network-policy";
+import { isCustomDnsResolverEnabled } from "../lib/aiportal-network-policy";
 import VcnStatusBadge from "../shared/vcn-status-badge";
 
 function NameWithDefaultBadge({

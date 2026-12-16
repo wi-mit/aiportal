@@ -93,7 +93,7 @@ export function ProjectsProvider({ children }: { children: ReactNode }) {
         organizationId: MOCK_ORGANIZATION.id,
         workspaceId: `ws-${workspaceName.replace(/[^a-z0-9-]/g, "-")}`,
         parentProjectRef: DEFAULT_PARENT_PROJECT_REF,
-        regionId: "du-dso-dubai",
+        regionId: "aiportal-dso-dubai",
         status: "active",
         labels: input.labels ?? {},
         annotations: input.annotations ?? {},

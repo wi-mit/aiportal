@@ -5,8 +5,8 @@ const disclaimer =
 
 function chatModel(
   partial: Pick<AiModel, "id" | "name" | "providerId" | "description" | "specifications"> &
-    Partial<NhaiCatalogModel>,
-): NhaiCatalogModel {
+    Partial<AiportalCatalogModel>,
+): AiportalCatalogModel {
   return {
     version: "flash",
     modelType: "Instruction-tuned language model",
@@ -35,21 +35,20 @@ function chatModel(
       streaming: true,
       systemInstructions: true,
     },
-    nhaiHarnessEligible: true,
+    aiportalHarnessEligible: true,
     ...partial,
-  } as NhaiCatalogModel;
+  } as AiportalCatalogModel;
 }
 
 /** Extends AiModel with harness flags (local to PaaS demos). */
-export type NhaiCatalogModel = AiModel & {
-  nhaiHarnessEligible?: boolean;
-  nhaiVoiceAsr?: boolean;
-  nhaiVoiceTts?: boolean;
-  /** Full-size models added for the showcase-grade UX (demo-grade ships the flash tier). */
-  nhaiShowcase?: boolean;
+export type AiportalCatalogModel = AiModel & {
+  aiportalHarnessEligible?: boolean;
+  aiportalVoiceAsr?: boolean;
+  aiportalVoiceTts?: boolean;
+  aiportalShowcase?: boolean;
 };
 
-export const NHAI_DEMO_MODELS: NhaiCatalogModel[] = [
+export const AIPORTAL_DEMO_MODELS: AiportalCatalogModel[] = [
   chatModel({
     id: "deepseek-v4-1-flash",
     name: "DeepSeek V4.1 Flash",
@@ -122,7 +121,7 @@ export const NHAI_DEMO_MODELS: NhaiCatalogModel[] = [
       inputPerMillionTokens: 1.1,
       outputPerMillionTokens: 3.2,
     },
-    nhaiShowcase: true,
+    aiportalShowcase: true,
   }),
   chatModel({
     id: "glm-5-3",
@@ -141,7 +140,7 @@ export const NHAI_DEMO_MODELS: NhaiCatalogModel[] = [
       inputPerMillionTokens: 0.95,
       outputPerMillionTokens: 2.8,
     },
-    nhaiShowcase: true,
+    aiportalShowcase: true,
   }),
   {
     id: "cohere-transcribe-arabic",
@@ -161,8 +160,8 @@ export const NHAI_DEMO_MODELS: NhaiCatalogModel[] = [
     mockDataDisclaimer: disclaimer,
     playgroundInterface: "chat",
     apiInterface: "chat-completions",
-    nhaiHarnessEligible: true,
-    nhaiVoiceAsr: true,
+    aiportalHarnessEligible: true,
+    aiportalVoiceAsr: true,
   },
   {
     id: "habibi-tts",
@@ -182,24 +181,23 @@ export const NHAI_DEMO_MODELS: NhaiCatalogModel[] = [
     mockDataDisclaimer: disclaimer,
     playgroundInterface: "chat",
     apiInterface: "chat-completions",
-    nhaiHarnessEligible: true,
-    nhaiVoiceTts: true,
+    aiportalHarnessEligible: true,
+    aiportalVoiceTts: true,
   },
 ];
 
-export const NHAI_DEPLOYABLE_MODEL_IDS = NHAI_DEMO_MODELS.filter(
+export const AIPORTAL_DEPLOYABLE_MODEL_IDS = AIPORTAL_DEMO_MODELS.filter(
   (m) => m.dedicatedDeploymentSupported,
 ).map((m) => m.id);
 
-/** Dedicated MaaS deploy picker: chat / LLM models only (excludes ASR/TTS harness roles). */
-export const NHAI_MAAS_DEPLOY_MODELS = NHAI_DEMO_MODELS.filter(
+export const AIPORTAL_MAAS_DEPLOY_MODELS = AIPORTAL_DEMO_MODELS.filter(
   (m) =>
     m.dedicatedDeploymentSupported &&
     m.availabilityStatus !== "temporarily-unavailable" &&
-    !m.nhaiVoiceAsr &&
-    !m.nhaiVoiceTts,
+    !m.aiportalVoiceAsr &&
+    !m.aiportalVoiceTts,
 );
 
-export function isNhaiModelId(id: string): boolean {
-  return NHAI_DEMO_MODELS.some((m) => m.id === id);
+export function isAiportalModelId(id: string): boolean {
+  return AIPORTAL_DEMO_MODELS.some((m) => m.id === id);
 }

@@ -63,7 +63,7 @@ export function fillDeploymentHiddenDefaults(
     inferenceMode: form.inferenceMode ?? "streaming",
     temperature: form.temperature ?? 0.7,
     deploymentScaleIndex: form.deploymentScaleIndex ?? 2,
-    fqdn: form.fqdn?.trim() || `${endpointName}.nhai.local`,
+    fqdn: form.fqdn?.trim() || `${endpointName}.aiportal.local`,
     servicePort: form.servicePort ?? 443,
     vcnId: form.vcnId?.trim() || DEMO_VCN_ID,
     subnetId: form.subnetId?.trim() || DEMO_SUBNET_ID,

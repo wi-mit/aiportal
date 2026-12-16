@@ -1,14 +1,14 @@
 import {
-  NHAI_DEMO_MODELS,
-  NHAI_MAAS_DEPLOY_MODELS,
-} from "@/components/main/paas-journeys/mock/nhai-models";
+  AIPORTAL_DEMO_MODELS,
+  AIPORTAL_MAAS_DEPLOY_MODELS,
+} from "@/components/main/paas-journeys/mock/aiportal-models";
 import type { AiModel } from "./types";
 
 /**
- * NHAI early-access platform catalog (demo + showcase, eight models).
- * Voice models appear in catalog and harness; MaaS deploy uses {@link NHAI_MAAS_DEPLOY_MODELS}.
+ * AiPortal early-access platform catalog (demo + showcase, eight models).
+ * Voice models appear in catalog and harness; MaaS deploy uses {@link AIPORTAL_MAAS_DEPLOY_MODELS}.
  */
-export const AI_MODEL_CATALOG: AiModel[] = [...NHAI_DEMO_MODELS];
+export const AI_MODEL_CATALOG: AiModel[] = [...AIPORTAL_DEMO_MODELS];
 
 export function getModelById(modelId: string): AiModel | undefined {
   return AI_MODEL_CATALOG.find((m) => m.id === modelId && m.published);
@@ -20,4 +20,4 @@ export function getPlaygroundEligibleModels(): AiModel[] {
   );
 }
 
-export { NHAI_MAAS_DEPLOY_MODELS };
+export { AIPORTAL_MAAS_DEPLOY_MODELS };

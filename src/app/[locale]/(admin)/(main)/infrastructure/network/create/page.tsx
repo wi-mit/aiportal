@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("network.wizard");
   return {
-    title: `${t("title")} | Tech National Hypercloud`,
+    title: `${t("title")} | AiPortal`,
   };
 }
 

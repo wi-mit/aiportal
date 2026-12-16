@@ -12,7 +12,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import NetworkAccessMethodCard from "@/components/main/infrastructure/gpu-instances/shared/network-access-method-card";
 import { GearTwoIcon, GlobeIcon } from "@/icons";
-import { isCustomDnsResolverEnabled } from "../../lib/nhai-network-policy";
+import { isCustomDnsResolverEnabled } from "../../lib/aiportal-network-policy";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { Controller, useFormContext } from "react-hook-form";

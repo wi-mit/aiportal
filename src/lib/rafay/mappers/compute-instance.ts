@@ -26,6 +26,12 @@ function mapClusterStatus(cluster: RafayCluster): ComputeLifecycleStatus {
   return "RUNNING";
 }
 
+/** Legacy Rafay names use `dutech` / `dtech` prefixes (not `defitech`). */
+export function normalizeRafayInstanceDisplayName(name: string): string {
+  const withDutech = name.replace(/dutech/gi, "aiportal");
+  return withDutech.replace(/^(dtech)/i, "aiportal");
+}
+
 /**
  * Maps a Rafay cluster record into the ComputeInstanceRecord shape used by the
  * GPU Instance listing and details screens.
@@ -64,7 +70,7 @@ export function mapRafayClusterToComputeInstance(
     updatedAt,
     lifecycleStatus,
     form: {
-      instanceName: cluster.name.replace(/dutech/gi, "defitech"),
+      instanceName: normalizeRafayInstanceDisplayName(cluster.name),
       compartmentId: resolvedProjectName,
       availabilityDomain: "AD-1",
       faultDomain: "FD-1",

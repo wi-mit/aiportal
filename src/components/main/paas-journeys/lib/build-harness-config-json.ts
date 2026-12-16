@@ -34,7 +34,7 @@ export interface HarnessConfigInput {
 
 export function buildHarnessConfigJson(input: HarnessConfigInput): string {
   const payload = {
-    apiVersion: "nhai/v1",
+    apiVersion: "aiportal/v1",
     kind: "HarnessDeployment",
     metadata: {
       name: input.endpointName,

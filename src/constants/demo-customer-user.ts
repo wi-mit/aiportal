@@ -7,6 +7,6 @@ export const DEMO_CUSTOMER_USER = {
   role: "DeFiTech LLC",
   location: "Dubai, UAE",
   phone: "",
-  bio: "National HyperAI customer account.",
+  bio: "AiPortal customer account.",
   avatarUrl: "",
 } as const;
